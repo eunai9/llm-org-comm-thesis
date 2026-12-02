@@ -54,6 +54,7 @@ from thesis.llm.cost import CostLedger, LedgerEntry, cost_usd
 from thesis.llm.groq_client import is_groq_model
 from thesis.llm.nvidia_client import is_nim_model
 from thesis.llm.ollama_client import OllamaClient, OllamaUnavailableError, is_local_model
+from thesis.llm.openai_compatible import ModelGenerationError
 from thesis.llm.stub_client import is_stub_model
 from thesis.logging_setup import configure_logging, get_logger
 from thesis.paths import (
@@ -196,7 +197,14 @@ def run_role_inference_absolute(
 
         response = cache.get(key)
         if response is None:
-            response = client.complete(request)
+            try:
+                response = client.complete(request)
+            except ModelGenerationError as exc:
+                log.warning(
+                    "item %s: model failed to generate JSON; skipping (%s)", item.item_id, exc
+                )
+                summary.n_invalid += 1
+                continue
             cache.put(key, request, response, client.provider)
         else:
             summary.n_from_cache += 1
