@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final, Protocol
@@ -501,6 +502,10 @@ def sample_real_directions(directions: pd.DataFrame, *, n: int | None, seed: int
     return pd.concat(parts).sort_values("message_uid").reset_index(drop=True)
 
 
+def _slug(model: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", model.lower()).strip("_")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--judge-model", default=DEFAULT_JUDGE_MODEL)
@@ -509,6 +514,11 @@ def main() -> None:
         action="store_true",
         help="Skip the self-consistency and positive-control checks. For re-runs "
         "once the gate has already passed once; never for a first run.",
+    )
+    parser.add_argument(
+        "--gate-only",
+        action="store_true",
+        help="Stop after the self-consistency check, to test a new judge before a full run.",
     )
     parser.add_argument(
         "--ollama-host",
@@ -547,6 +557,12 @@ def main() -> None:
             gate_items, client, model=args.judge_model, cache=cache, ledger=ledger, run_id=run_id
         )
         log.info("self-consistency kappa: %.3f (stop below ~0.4)", consistency.kappa)
+        if args.gate_only:
+            gate_path = MANIFESTS_DIR / f"role_inference_gate_{_slug(args.judge_model)}.json"
+            gate = {"judge": args.judge_model, "kappa": consistency.kappa, "n": consistency.n}
+            gate_path.write_text(json.dumps(gate, indent=2), encoding="utf-8")
+            log.info("wrote %s", gate_path)
+            return
         if consistency.kappa < 0.4:
             log.error("self-consistency below 0.4; stopping before the full run")
             return

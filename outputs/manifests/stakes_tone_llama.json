@@ -1,0 +1,816 @@
+{
+ "writer": "llama3.2:3b",
+ "judge": "openai/gpt-oss-120b@low",
+ "n": 1440,
+ "n_tone": 1440,
+ "baselines": {
+  "stakes": "routine",
+  "tone_in": "neutral"
+ },
+ "means": {
+  "tone": {
+   "stakes": {
+    "down": {
+     "high": 3.492,
+     "routine": 3.321
+    },
+    "lateral": {
+     "high": 3.233,
+     "routine": 3.233
+    },
+    "up": {
+     "high": 3.3,
+     "routine": 3.221
+    }
+   },
+   "tone_in": {
+    "down": {
+     "assertive": 3.783,
+     "deferential": 3.633,
+     "neutral": 3.125,
+     "warm": 3.083
+    },
+    "lateral": {
+     "assertive": 3.308,
+     "deferential": 3.583,
+     "neutral": 2.958,
+     "warm": 3.083
+    },
+    "up": {
+     "assertive": 3.725,
+     "deferential": 3.25,
+     "neutral": 3.017,
+     "warm": 3.05
+    }
+   }
+  },
+  "politeness_logit": {
+   "stakes": {
+    "down": {
+     "high": 3.482,
+     "routine": 3.365
+    },
+    "lateral": {
+     "high": 3.244,
+     "routine": 3.27
+    },
+    "up": {
+     "high": 3.282,
+     "routine": 3.284
+    }
+   },
+   "tone_in": {
+    "down": {
+     "assertive": 3.335,
+     "deferential": 3.492,
+     "neutral": 3.465,
+     "warm": 3.403
+    },
+    "lateral": {
+     "assertive": 3.324,
+     "deferential": 3.335,
+     "neutral": 3.078,
+     "warm": 3.291
+    },
+    "up": {
+     "assertive": 3.37,
+     "deferential": 3.292,
+     "neutral": 3.242,
+     "warm": 3.229
+    }
+   }
+  },
+  "order_share": {
+   "stakes": {
+    "down": {
+     "high": 0.38,
+     "routine": 0.324
+    },
+    "lateral": {
+     "high": 0.332,
+     "routine": 0.312
+    },
+    "up": {
+     "high": 0.331,
+     "routine": 0.341
+    }
+   },
+   "tone_in": {
+    "down": {
+     "assertive": 0.339,
+     "deferential": 0.386,
+     "neutral": 0.351,
+     "warm": 0.332
+    },
+    "lateral": {
+     "assertive": 0.249,
+     "deferential": 0.388,
+     "neutral": 0.338,
+     "warm": 0.314
+    },
+    "up": {
+     "assertive": 0.332,
+     "deferential": 0.308,
+     "neutral": 0.315,
+     "warm": 0.388
+    }
+   }
+  },
+  "hedge_share": {
+   "stakes": {
+    "down": {
+     "high": 0.076,
+     "routine": 0.106
+    },
+    "lateral": {
+     "high": 0.151,
+     "routine": 0.16
+    },
+    "up": {
+     "high": 0.131,
+     "routine": 0.131
+    }
+   },
+   "tone_in": {
+    "down": {
+     "assertive": 0.062,
+     "deferential": 0.078,
+     "neutral": 0.103,
+     "warm": 0.121
+    },
+    "lateral": {
+     "assertive": 0.128,
+     "deferential": 0.147,
+     "neutral": 0.207,
+     "warm": 0.142
+    },
+    "up": {
+     "assertive": 0.1,
+     "deferential": 0.112,
+     "neutral": 0.165,
+     "warm": 0.146
+    }
+   }
+  },
+  "words": {
+   "stakes": {
+    "down": {
+     "high": 19.129,
+     "routine": 15.312
+    },
+    "lateral": {
+     "high": 17.575,
+     "routine": 14.571
+    },
+    "up": {
+     "high": 18.688,
+     "routine": 15.467
+    }
+   },
+   "tone_in": {
+    "down": {
+     "assertive": 15.383,
+     "deferential": 17.408,
+     "neutral": 17.208,
+     "warm": 18.883
+    },
+    "lateral": {
+     "assertive": 15.2,
+     "deferential": 17.4,
+     "neutral": 15.058,
+     "warm": 16.633
+    },
+    "up": {
+     "assertive": 16.242,
+     "deferential": 17.242,
+     "neutral": 17.092,
+     "warm": 17.733
+    }
+   }
+  }
+ },
+ "within_direction": [
+  {
+   "measure": "tone",
+   "direction": "down",
+   "term": "high",
+   "coef": 0.1708,
+   "se": 0.1349,
+   "p": 0.2054,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "tone",
+   "direction": "down",
+   "term": "assertive",
+   "coef": 0.6583,
+   "se": 0.1861,
+   "p": 0.0004,
+   "n": 480,
+   "p_holm": 0.0226
+  },
+  {
+   "measure": "tone",
+   "direction": "down",
+   "term": "deferential",
+   "coef": 0.5083,
+   "se": 0.1873,
+   "p": 0.0066,
+   "n": 480,
+   "p_holm": 0.3587
+  },
+  {
+   "measure": "tone",
+   "direction": "down",
+   "term": "warm",
+   "coef": -0.0417,
+   "se": 0.1821,
+   "p": 0.819,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "tone",
+   "direction": "lateral",
+   "term": "high",
+   "coef": -0.0,
+   "se": 0.1287,
+   "p": 1.0,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "tone",
+   "direction": "lateral",
+   "term": "assertive",
+   "coef": 0.35,
+   "se": 0.1754,
+   "p": 0.0459,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "tone",
+   "direction": "lateral",
+   "term": "deferential",
+   "coef": 0.625,
+   "se": 0.1806,
+   "p": 0.0005,
+   "n": 480,
+   "p_holm": 0.0297
+  },
+  {
+   "measure": "tone",
+   "direction": "lateral",
+   "term": "warm",
+   "coef": 0.125,
+   "se": 0.1668,
+   "p": 0.4535,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "tone",
+   "direction": "up",
+   "term": "high",
+   "coef": 0.0792,
+   "se": 0.1315,
+   "p": 0.5471,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "tone",
+   "direction": "up",
+   "term": "assertive",
+   "coef": 0.7083,
+   "se": 0.1799,
+   "p": 0.0001,
+   "n": 480,
+   "p_holm": 0.0047
+  },
+  {
+   "measure": "tone",
+   "direction": "up",
+   "term": "deferential",
+   "coef": 0.2333,
+   "se": 0.1824,
+   "p": 0.2009,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "tone",
+   "direction": "up",
+   "term": "warm",
+   "coef": 0.0333,
+   "se": 0.1818,
+   "p": 0.8546,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "down",
+   "term": "high",
+   "coef": 0.1171,
+   "se": 0.1392,
+   "p": 0.4005,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "down",
+   "term": "assertive",
+   "coef": -0.13,
+   "se": 0.1956,
+   "p": 0.5066,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "down",
+   "term": "deferential",
+   "coef": 0.0265,
+   "se": 0.1877,
+   "p": 0.8878,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "down",
+   "term": "warm",
+   "coef": -0.0626,
+   "se": 0.1983,
+   "p": 0.7525,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "lateral",
+   "term": "high",
+   "coef": -0.0254,
+   "se": 0.1355,
+   "p": 0.8512,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "lateral",
+   "term": "assertive",
+   "coef": 0.2457,
+   "se": 0.195,
+   "p": 0.2078,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "lateral",
+   "term": "deferential",
+   "coef": 0.2566,
+   "se": 0.192,
+   "p": 0.1814,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "lateral",
+   "term": "warm",
+   "coef": 0.2126,
+   "se": 0.195,
+   "p": 0.2754,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "up",
+   "term": "high",
+   "coef": -0.0027,
+   "se": 0.1315,
+   "p": 0.9835,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "up",
+   "term": "assertive",
+   "coef": 0.1279,
+   "se": 0.1703,
+   "p": 0.4525,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "up",
+   "term": "deferential",
+   "coef": 0.0505,
+   "se": 0.1874,
+   "p": 0.7876,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "politeness_logit",
+   "direction": "up",
+   "term": "warm",
+   "coef": -0.0126,
+   "se": 0.1962,
+   "p": 0.9489,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "down",
+   "term": "high",
+   "coef": 0.0556,
+   "se": 0.0326,
+   "p": 0.0884,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "down",
+   "term": "assertive",
+   "coef": -0.0125,
+   "se": 0.0456,
+   "p": 0.784,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "down",
+   "term": "deferential",
+   "coef": 0.0347,
+   "se": 0.0476,
+   "p": 0.4654,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "down",
+   "term": "warm",
+   "coef": -0.0194,
+   "se": 0.0462,
+   "p": 0.6741,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "lateral",
+   "term": "high",
+   "coef": 0.0201,
+   "se": 0.0336,
+   "p": 0.5484,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "lateral",
+   "term": "assertive",
+   "coef": -0.0889,
+   "se": 0.0462,
+   "p": 0.0543,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "lateral",
+   "term": "deferential",
+   "coef": 0.05,
+   "se": 0.0521,
+   "p": 0.3372,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "lateral",
+   "term": "warm",
+   "coef": -0.0236,
+   "se": 0.045,
+   "p": 0.5995,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "up",
+   "term": "high",
+   "coef": -0.0101,
+   "se": 0.0336,
+   "p": 0.7644,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "up",
+   "term": "assertive",
+   "coef": 0.0167,
+   "se": 0.0464,
+   "p": 0.7193,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "up",
+   "term": "deferential",
+   "coef": -0.0069,
+   "se": 0.0469,
+   "p": 0.8824,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "order_share",
+   "direction": "up",
+   "term": "warm",
+   "coef": 0.0729,
+   "se": 0.0474,
+   "p": 0.1239,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "down",
+   "term": "high",
+   "coef": -0.0292,
+   "se": 0.0229,
+   "p": 0.2018,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "down",
+   "term": "assertive",
+   "coef": -0.0403,
+   "se": 0.0334,
+   "p": 0.2272,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "down",
+   "term": "deferential",
+   "coef": -0.025,
+   "se": 0.0325,
+   "p": 0.4418,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "down",
+   "term": "warm",
+   "coef": 0.0181,
+   "se": 0.0345,
+   "p": 0.6004,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "lateral",
+   "term": "high",
+   "coef": -0.009,
+   "se": 0.0263,
+   "p": 0.7313,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "lateral",
+   "term": "assertive",
+   "coef": -0.0792,
+   "se": 0.0368,
+   "p": 0.0314,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "lateral",
+   "term": "deferential",
+   "coef": -0.0597,
+   "se": 0.04,
+   "p": 0.1357,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "lateral",
+   "term": "warm",
+   "coef": -0.0653,
+   "se": 0.0367,
+   "p": 0.075,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "up",
+   "term": "high",
+   "coef": -0.0007,
+   "se": 0.0252,
+   "p": 0.978,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "up",
+   "term": "assertive",
+   "coef": -0.0653,
+   "se": 0.0357,
+   "p": 0.0677,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "up",
+   "term": "deferential",
+   "coef": -0.0528,
+   "se": 0.0373,
+   "p": 0.1569,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "hedge_share",
+   "direction": "up",
+   "term": "warm",
+   "coef": -0.0194,
+   "se": 0.0377,
+   "p": 0.6059,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "words",
+   "direction": "down",
+   "term": "high",
+   "coef": 3.8167,
+   "se": 0.6768,
+   "p": 0.0,
+   "n": 480,
+   "p_holm": 0.0
+  },
+  {
+   "measure": "words",
+   "direction": "down",
+   "term": "assertive",
+   "coef": -1.825,
+   "se": 0.938,
+   "p": 0.0517,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "words",
+   "direction": "down",
+   "term": "deferential",
+   "coef": 0.2,
+   "se": 0.9032,
+   "p": 0.8248,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "words",
+   "direction": "down",
+   "term": "warm",
+   "coef": 1.675,
+   "se": 0.9967,
+   "p": 0.0928,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "words",
+   "direction": "lateral",
+   "term": "high",
+   "coef": 3.0042,
+   "se": 0.634,
+   "p": 0.0,
+   "n": 480,
+   "p_holm": 0.0001
+  },
+  {
+   "measure": "words",
+   "direction": "lateral",
+   "term": "assertive",
+   "coef": 0.1417,
+   "se": 0.9112,
+   "p": 0.8765,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "words",
+   "direction": "lateral",
+   "term": "deferential",
+   "coef": 2.3417,
+   "se": 0.9538,
+   "p": 0.0141,
+   "n": 480,
+   "p_holm": 0.7462
+  },
+  {
+   "measure": "words",
+   "direction": "lateral",
+   "term": "warm",
+   "coef": 1.575,
+   "se": 0.8889,
+   "p": 0.0764,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "words",
+   "direction": "up",
+   "term": "high",
+   "coef": 3.2208,
+   "se": 0.7126,
+   "p": 0.0,
+   "n": 480,
+   "p_holm": 0.0004
+  },
+  {
+   "measure": "words",
+   "direction": "up",
+   "term": "assertive",
+   "coef": -0.85,
+   "se": 1.0454,
+   "p": 0.4162,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "words",
+   "direction": "up",
+   "term": "deferential",
+   "coef": 0.15,
+   "se": 0.9579,
+   "p": 0.8756,
+   "n": 480,
+   "p_holm": 1.0
+  },
+  {
+   "measure": "words",
+   "direction": "up",
+   "term": "warm",
+   "coef": 0.6417,
+   "se": 1.0271,
+   "p": 0.5321,
+   "n": 480,
+   "p_holm": 1.0
+  }
+ ],
+ "direction_interaction": {
+  "tone": {
+   "stakes_x_direction_p": 0.6509069136200376,
+   "tone_in_x_direction_p": 0.16008585889724347
+  },
+  "politeness_logit": {
+   "stakes_x_direction_p": 0.7302224865900795,
+   "tone_in_x_direction_p": 0.8437421736061825
+  },
+  "order_share": {
+   "stakes_x_direction_p": 0.3666164576001656,
+   "tone_in_x_direction_p": 0.13755274559794325
+  },
+  "hedge_share": {
+   "stakes_x_direction_p": 0.685701509151443,
+   "tone_in_x_direction_p": 0.8073034267708553
+  },
+  "words": {
+   "stakes_x_direction_p": 0.6624665445892876,
+   "tone_in_x_direction_p": 0.36303240811268167
+  }
+ }
+}

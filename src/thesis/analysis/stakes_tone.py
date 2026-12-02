@@ -1,7 +1,7 @@
-"""Q1: do stakes and the incoming message's tone change qwen's replies,
+"""Q1: do stakes and the incoming message's tone change a model's replies,
 inside each direction?
 
-The qwen3.8-27b main set crosses direction with stakes (routine, high) and
+Each model's main set crosses direction with stakes (routine, high) and
 the tone of the incoming message (deferential, warm, neutral, assertive),
 but every Q1 result so far pooled over those two factors. This module fits,
 for each direction separately, one regression per measure:
@@ -18,7 +18,8 @@ The measures are the gpt-oss-120b tone score (1-7), politeness from the
 TyDiP classifier (log-odds), the share of order sentences, the share of
 hedge sentences, and length in words. All 1,440 replies of draw 1 are used.
 
-Run with ``python -m thesis.analysis.stakes_tone``. Add ``--judge`` to send
+Run with ``python -m thesis.analysis.stakes_tone --writer <model>`` (default
+qwen3.8-27b). Add ``--judge`` to send
 the replies the tone judge has not scored yet to gpt-oss-120b on Groq;
 without it, only cached tone scores are used.
 """
@@ -27,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 from typing import Any
 
 import matplotlib.pyplot as plt
@@ -48,7 +50,6 @@ from thesis.analysis.plots import (
     _style_axes,
 )
 from thesis.analysis.politeness import cached_tone_scores, politeness_scores
-from thesis.analysis.role_inference import GENERATING_GRIDS, build_absolute_items_from_grid
 from thesis.analysis.tone_judge import DEFAULT_JUDGE_MODEL, score_tone
 from thesis.data.features import (
     _HEDGE_PHRASES,
@@ -63,7 +64,6 @@ from thesis.llm.cache import ResponseCache
 from thesis.llm.cost import CostLedger
 from thesis.logging_setup import configure_logging, get_logger
 from thesis.paths import (
-    CACHE_DIR,
     COST_LEDGER,
     DOCS_FIGURES_DIR,
     INTERIM_DIR,
@@ -73,24 +73,13 @@ from thesis.paths import (
 
 log = get_logger(__name__)
 
-WRITER = "qwen3.8-27b"
 SCORES_PATH = INTERIM_DIR / "q1_qwen_stakes_tone_scores.parquet"
-MANIFEST_PATH = MANIFESTS_DIR / "stakes_tone_qwen.json"
-FIGURE_PATH = DOCS_FIGURES_DIR / "stakes_tone_qwen.png"
 MEASURES = ("tone", "politeness_logit", "order_share", "hedge_share", "words")
 DIRECTIONS = ("down", "lateral", "up")
 TERMS = ("high", "assertive", "deferential", "warm")
 _FACTORS = "C(stakes, Treatment('routine')) + C(tone_in, Treatment('neutral'))"
 _CONTROLS = "C(task_type) + C(persona_id)"
 _LOGIT_EPS = 1e-6
-
-
-def load_grid() -> pd.DataFrame:
-    """qwen's draw-1 replies, with the incoming tone taken from the scenario id."""
-    grid = pd.read_parquet(GENERATING_GRIDS[WRITER])
-    grid = grid[grid["replicate"] == 1].copy()
-    grid["tone_in"] = grid["scenario_id"].str.split("__").str[-1]
-    return grid
 
 
 def local_scores(items: list[JudgeItem]) -> pd.DataFrame:
@@ -162,7 +151,7 @@ def interaction_tests(frame: pd.DataFrame, measure: str) -> dict[str, float]:
     }
 
 
-def plot_effects(coef: pd.DataFrame) -> None:
+def plot_effects(coef: pd.DataFrame, writer: str, path: Path) -> None:
     """One panel per measure: each factor level's effect with a 95% interval,
     one dot per direction."""
     panels = [
@@ -209,7 +198,7 @@ def plot_effects(coef: pd.DataFrame) -> None:
         labelcolor=INK_SECONDARY,
     )
     fig.suptitle(
-        "qwen3.8-27b: effect of stakes and incoming tone, inside each direction",
+        f"{writer}: effect of stakes and incoming tone, inside each direction",
         x=0.01,
         ha="left",
         color=INK_PRIMARY,
@@ -224,42 +213,122 @@ def plot_effects(coef: pd.DataFrame) -> None:
         fontsize=9.5,
     )
     fig.tight_layout(rect=(0, 0, 1, 0.88))
-    FIGURE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURE_PATH, dpi=200, facecolor=SURFACE, bbox_inches="tight")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=200, facecolor=SURFACE, bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_models(slugs: dict[str, str], path: Path) -> None:
+    """Tone-score effect of high stakes and of an assertive incoming message,
+    one row per model and one dot per direction."""
+    panels = [("high", "High stakes"), ("assertive", "Assertive incoming message")]
+    colors = {"down": SERIES_1, "lateral": SERIES_3, "up": SERIES_2}
+    names = {"down": "Writing down", "lateral": "To a peer", "up": "Writing up"}
+    writers = list(slugs)[::-1]
+    coef = {
+        w: pd.DataFrame(
+            json.loads(
+                (MANIFESTS_DIR / f"stakes_tone_{slugs[w]}.json").read_text(encoding="utf-8")
+            )["within_direction"]
+        )
+        for w in writers
+    }
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True)
+    fig.patch.set_facecolor(SURFACE)
+    for ax, (term, title) in zip(axes, panels, strict=True):
+        _style_axes(ax)
+        ax.xaxis.grid(True, color=GRIDLINE, linewidth=1)
+        ax.set_axisbelow(True)
+        ax.axvline(0, color=BASELINE, linewidth=1.5)
+        for j, direction in enumerate(DIRECTIONS):
+            rows = [
+                coef[w][
+                    (coef[w]["measure"] == "tone")
+                    & (coef[w]["term"] == term)
+                    & (coef[w]["direction"] == direction)
+                ]
+                for w in writers
+            ]
+            est = [float(r["coef"].iloc[0]) for r in rows]
+            err = [1.96 * float(r["se"].iloc[0]) for r in rows]
+            y = np.arange(len(writers)) + (1 - j) * 0.22
+            ax.errorbar(
+                est,
+                y,
+                xerr=err,
+                fmt="o",
+                color=colors[direction],
+                markersize=6,
+                elinewidth=2,
+                label=names[direction],
+            )
+        ax.set_title(title, color=INK_PRIMARY, fontsize=11, loc="left")
+        ax.set_xlabel("Change in tone score (1-7)", color=INK_SECONDARY, fontsize=9.5)
+    axes[0].set_yticks(np.arange(len(writers)), writers)
+    handles, legend_labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        legend_labels,
+        ncol=3,
+        frameon=False,
+        fontsize=9.5,
+        loc="upper right",
+        bbox_to_anchor=(0.99, 0.95),
+        labelcolor=INK_SECONDARY,
+    )
+    fig.suptitle(
+        "Effect of stakes and incoming tone on the tone score, inside each direction",
+        x=0.01,
+        ha="left",
+        color=INK_PRIMARY,
+        fontsize=12.5,
+        fontweight="bold",
+    )
+    fig.text(
+        0.01,
+        0.9,
+        "Difference from routine stakes / a neutral incoming message. Dots: estimate; bars: 95% CI.",
+        color=INK_SECONDARY,
+        fontsize=9.5,
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.88))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=200, facecolor=SURFACE, bbox_inches="tight")
     plt.close(fig)
 
 
 def main() -> None:
+    # Imported here: scenario_direction imports from this module.
+    from thesis.analysis.scenario_direction import SLUGS, load_frame
+
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--writer", choices=list(SLUGS), default="qwen3.8-27b")
     parser.add_argument(
         "--judge", action="store_true", help="Score uncached replies with the tone judge."
+    )
+    parser.add_argument(
+        "--compare", action="store_true", help="Only draw the model comparison from manifests."
     )
     args = parser.parse_args()
 
     configure_logging()
     ensure_dirs()
-    grid = load_grid()
-    items, _ = build_absolute_items_from_grid(grid)
-
-    if SCORES_PATH.exists():
-        scores = pd.read_parquet(SCORES_PATH)
-    else:
-        scores = local_scores(items)
-        scores.to_parquet(SCORES_PATH)
-    scores = scores.drop(columns="tone", errors="ignore")
-    scores["tone"] = scores["cell_id"].map(
-        tone_scores(items, ResponseCache(CACHE_DIR), judge=args.judge)
-    )
-    clipped = scores["politeness"].clip(_LOGIT_EPS, 1 - _LOGIT_EPS)
-    scores["politeness_logit"] = np.log(clipped / (1 - clipped))
-    frame = grid.merge(scores, on="cell_id")
+    if args.compare:
+        path = DOCS_FIGURES_DIR / "stakes_tone_models.png"
+        plot_models(SLUGS, path)
+        log.info("wrote %s", path)
+        return
+    slug = SLUGS[args.writer]
+    manifest_path = MANIFESTS_DIR / f"stakes_tone_{slug}.json"
+    figure_path = DOCS_FIGURES_DIR / f"stakes_tone_{slug}.png"
+    frame = load_frame(args.writer, judge=args.judge)
 
     rows = [row for m in MEASURES for row in fit_within(frame.dropna(subset=[m]), m)]
     coef = pd.DataFrame(rows)
     coef["p_holm"] = multipletests(coef["p"], method="holm")[1]
 
     manifest: dict[str, Any] = {
-        "writer": WRITER,
+        "writer": args.writer,
         "judge": DEFAULT_JUDGE_MODEL,
         "n": len(frame),
         "n_tone": int(frame["tone"].notna().sum()),
@@ -280,9 +349,9 @@ def main() -> None:
             m: interaction_tests(frame.dropna(subset=[m]), m) for m in MEASURES
         },
     }
-    MANIFEST_PATH.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
-    plot_effects(coef)
-    log.info("wrote %s and %s", MANIFEST_PATH, FIGURE_PATH)
+    manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    plot_effects(coef, args.writer, figure_path)
+    log.info("wrote %s and %s", manifest_path, figure_path)
 
 
 if __name__ == "__main__":
