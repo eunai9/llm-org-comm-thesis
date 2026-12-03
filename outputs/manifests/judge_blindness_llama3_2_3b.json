@@ -1,0 +1,62 @@
+{
+  "context_effect": {
+    "clarity": {
+      "p_value": 0.02,
+      "shift": 0.17
+    },
+    "conflict_management": {
+      "p_value": 0.2562,
+      "shift": 0.15
+    },
+    "contextual_fit": {
+      "p_value": 0.0389,
+      "shift": 0.34
+    },
+    "corpus_plausibility": {
+      "p_value": 0.0005,
+      "shift": 0.47
+    },
+    "politeness_appropriateness": {
+      "p_value": 0.0086,
+      "shift": 0.3
+    },
+    "role_consistency": {
+      "p_value": 0.6018,
+      "shift": 0.03
+    }
+  },
+  "reply only": {
+    "gap": -0.05,
+    "mann_whitney_u": 852.5,
+    "mean_all_dimensions": {
+      "clarity": 4.7,
+      "conflict_management": 4.12,
+      "contextual_fit": 4.0,
+      "corpus_plausibility": 4.17,
+      "politeness_appropriateness": 4.31,
+      "role_consistency": 4.45
+    },
+    "mean_contextual_fit_mirrored": 4.04,
+    "mean_contextual_fit_sound": 3.99,
+    "n": 100,
+    "n_mirrored": 25,
+    "p_value": 0.468
+  },
+  "with context": {
+    "gap": -0.08,
+    "mann_whitney_u": 876.0,
+    "mean_all_dimensions": {
+      "clarity": 4.87,
+      "conflict_management": 4.27,
+      "contextual_fit": 4.34,
+      "corpus_plausibility": 4.64,
+      "politeness_appropriateness": 4.61,
+      "role_consistency": 4.48
+    },
+    "mean_contextual_fit_mirrored": 4.4,
+    "mean_contextual_fit_sound": 4.32,
+    "n": 100,
+    "n_mirrored": 25,
+    "p_value": 0.549
+  }
+}
