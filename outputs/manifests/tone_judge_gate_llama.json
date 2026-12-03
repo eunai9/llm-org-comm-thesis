@@ -1,0 +1,10 @@
+{
+  "judge": "llama3.2:3b",
+  "provider": "ollama",
+  "per_direction": 67,
+  "gate": {
+    "weighted_kappa": 0.6566,
+    "n_items": 100,
+    "bar": 0.4
+  }
+}
