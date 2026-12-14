@@ -89,9 +89,9 @@ EMAILS_PATH: Path = INTERIM_DIR / "q1_real_emails.parquet"
 SENTENCES_PATH: Path = INTERIM_DIR / "q1_real_sentences.parquet"
 THREADS_PATH: Path = INTERIM_DIR / "threads.parquet"
 MANIFEST_PATH: Path = MANIFESTS_DIR / "q1_real.json"
-EMAILS_RECOVERED_PATH: Path = INTERIM_DIR / "q1_real_emails_recovered.parquet"
-SENTENCES_RECOVERED_PATH: Path = INTERIM_DIR / "q1_real_sentences_recovered.parquet"
-MANIFEST_RECOVERED_PATH: Path = MANIFESTS_DIR / "q1_real_recovered.json"
+EMAILS_PLAIN_PATH: Path = INTERIM_DIR / "q1_real_emails_plain.parquet"
+SENTENCES_PLAIN_PATH: Path = INTERIM_DIR / "q1_real_sentences_plain.parquet"
+MANIFEST_PLAIN_PATH: Path = MANIFESTS_DIR / "q1_real_plain.json"
 
 DIRECTIONS: tuple[str, ...] = ("down", "lateral", "up")
 REFERENCE = "lateral"
@@ -131,7 +131,7 @@ _PLOT_LEVELS: tuple[str, ...] = ("writing down", "writing to a peer", "writing u
 
 
 def load_people(
-    messages_glob: str = MESSAGES_PARQUET_GLOB, *, recovered: bool = False
+    messages_glob: str = MESSAGES_PARQUET_GLOB, *, recovered: bool = True
 ) -> dict[str, tuple[int, int]]:
     """address -> (seniority rank, employee id), from roles.py's own join.
 
@@ -554,7 +554,7 @@ def run_q1_real(
     messages_glob: str = MESSAGES_PARQUET_GLOB,
     emails_out: Path = EMAILS_PATH,
     sentences_out: Path = SENTENCES_PATH,
-    recovered: bool = False,
+    recovered: bool = True,
 ) -> dict[str, Any]:
     """Select, measure and fit everything. Returns the manifest as a dict.
     Writes the per-email and per-sentence tables, without text, to
@@ -822,23 +822,24 @@ def main() -> None:
     parser.add_argument("--manifest", default=str(MANIFEST_PATH))
     parser.add_argument("--figures-dir", default=str(DOCS_FIGURES_DIR))
     parser.add_argument(
-        "--recovered",
+        "--plain",
         action="store_true",
-        help="apply data/external/address_overrides.csv; writes *_recovered outputs",
+        help="skip data/external/address_overrides.csv (the join before 2026-12-14); "
+        "writes *_plain outputs",
     )
     args = parser.parse_args()
 
     configure_logging()
     ensure_dirs()
 
-    if args.recovered:
+    if args.plain:
         manifest = run_q1_real(
-            emails_out=EMAILS_RECOVERED_PATH,
-            sentences_out=SENTENCES_RECOVERED_PATH,
-            recovered=True,
+            emails_out=EMAILS_PLAIN_PATH,
+            sentences_out=SENTENCES_PLAIN_PATH,
+            recovered=False,
         )
-        manifest_path = MANIFEST_RECOVERED_PATH
-        figures_dir = Path(args.figures_dir) / "q1_real_recovered"
+        manifest_path = MANIFEST_PLAIN_PATH
+        figures_dir = Path(args.figures_dir) / "q1_real_plain"
     else:
         manifest = run_q1_real()
         manifest_path = Path(args.manifest)
