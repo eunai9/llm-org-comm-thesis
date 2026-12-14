@@ -37,11 +37,10 @@ from thesis.analysis.q1_measures import (
 from thesis.analysis.q1_real import load_bodies
 from thesis.analysis.role_inference import (
     GENERATING_GRIDS,
-    REAL_SAMPLE_SEED,
     build_absolute_items_from_grid,
     build_absolute_items_from_real_email,
+    judged_real_directions,
     run_role_inference_absolute,
-    sample_real_directions,
 )
 from thesis.data.features import _load_nlp, extract_features
 from thesis.judge.prompt import JudgeItem
@@ -49,12 +48,11 @@ from thesis.llm.base import CompletionRequest, CompletionResponse, Provider
 from thesis.llm.cache import ResponseCache
 from thesis.llm.cost import CostLedger
 from thesis.logging_setup import configure_logging, get_logger
-from thesis.paths import CACHE_DIR, DOCS_FIGURES_DIR, INTERIM_DIR, MANIFESTS_DIR, ensure_dirs
+from thesis.paths import CACHE_DIR, DOCS_FIGURES_DIR, MANIFESTS_DIR, ensure_dirs
 
 log = get_logger(__name__)
 
 JUDGE_MODEL = "openai/gpt-oss-120b@low"
-REAL_SAMPLE_SIZE = 1000
 CUES: Final[tuple[str, ...]] = (
     "imperative_ratio",
     "hedge_rate",
@@ -175,12 +173,7 @@ def _sources() -> dict[str, tuple[list[JudgeItem], dict[str, str]]]:
         label: build_absolute_items_from_grid(pd.read_parquet(path))
         for label, path in GENERATING_GRIDS.items()
     }
-    real_emails = pd.read_parquet(INTERIM_DIR / "q1_real_emails.parquet")
-    real_directions = sample_real_directions(
-        real_emails[["message_uid", "direction"]].drop_duplicates(subset="message_uid"),
-        n=REAL_SAMPLE_SIZE,
-        seed=REAL_SAMPLE_SEED,
-    )
+    real_directions = judged_real_directions("layer1")
     real_bodies = load_bodies(real_directions["message_uid"])
     return {
         "real email": build_absolute_items_from_real_email(real_bodies, real_directions)

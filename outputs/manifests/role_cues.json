@@ -10,118 +10,118 @@
   ],
   "sources": {
     "real email": {
-      "n": 1001,
+      "n": 1074,
       "guess_shares": {
-        "lateral": 0.5325,
-        "up": 0.2787,
-        "down": 0.1888
+        "lateral": 0.5335,
+        "up": 0.2877,
+        "down": 0.1788
       },
       "cue_means": {
-        "imperative_ratio": 0.1816,
-        "hedge_rate": 0.0393,
-        "you_rate": 0.0237,
-        "gratitude": 0.1738,
-        "gilbert_score": 2.0052,
-        "log_words": 3.9242
+        "imperative_ratio": 0.18,
+        "hedge_rate": 0.039,
+        "you_rate": 0.0234,
+        "gratitude": 0.1723,
+        "gilbert_score": 1.9332,
+        "log_words": 3.912
       },
       "judge_says_down": [
         {
           "cue": "imperative_ratio",
-          "coefficient": 0.4286,
-          "se": 0.0794,
+          "coefficient": 0.4039,
+          "se": 0.0765,
           "p": 0.0,
-          "ci_low": 0.273,
-          "ci_high": 0.5842
+          "ci_low": 0.2539,
+          "ci_high": 0.554
         },
         {
           "cue": "hedge_rate",
-          "coefficient": -0.3971,
-          "se": 0.1172,
-          "p": 0.0007,
-          "ci_low": -0.6267,
-          "ci_high": -0.1674
+          "coefficient": -0.2344,
+          "se": 0.1105,
+          "p": 0.0339,
+          "ci_low": -0.4509,
+          "ci_high": -0.0179
         },
         {
           "cue": "you_rate",
-          "coefficient": 0.2563,
-          "se": 0.0869,
-          "p": 0.0032,
-          "ci_low": 0.0861,
-          "ci_high": 0.4266
+          "coefficient": 0.2674,
+          "se": 0.0836,
+          "p": 0.0014,
+          "ci_low": 0.1035,
+          "ci_high": 0.4312
         },
         {
           "cue": "gratitude",
-          "coefficient": 0.1494,
-          "se": 0.0814,
-          "p": 0.0665,
-          "ci_low": -0.0102,
-          "ci_high": 0.3091
+          "coefficient": 0.1595,
+          "se": 0.0793,
+          "p": 0.0444,
+          "ci_low": 0.004,
+          "ci_high": 0.315
         },
         {
           "cue": "gilbert_score",
-          "coefficient": -0.1544,
-          "se": 0.0834,
-          "p": 0.0643,
-          "ci_low": -0.318,
-          "ci_high": 0.0091
+          "coefficient": -0.1595,
+          "se": 0.0844,
+          "p": 0.0589,
+          "ci_low": -0.325,
+          "ci_high": 0.006
         },
         {
           "cue": "log_words",
-          "coefficient": 0.09,
-          "se": 0.0863,
-          "p": 0.2969,
-          "ci_low": -0.0791,
-          "ci_high": 0.2591
+          "coefficient": 0.0353,
+          "se": 0.0854,
+          "p": 0.6795,
+          "ci_low": -0.132,
+          "ci_high": 0.2026
         }
       ],
       "judge_says_up": [
         {
           "cue": "imperative_ratio",
-          "coefficient": -0.159,
-          "se": 0.0786,
-          "p": 0.0431,
-          "ci_low": -0.3131,
-          "ci_high": -0.005
+          "coefficient": -0.1436,
+          "se": 0.073,
+          "p": 0.0493,
+          "ci_low": -0.2868,
+          "ci_high": -0.0005
         },
         {
           "cue": "hedge_rate",
-          "coefficient": -0.085,
-          "se": 0.0828,
-          "p": 0.3047,
-          "ci_low": -0.2472,
-          "ci_high": 0.0773
+          "coefficient": -0.052,
+          "se": 0.0753,
+          "p": 0.4896,
+          "ci_low": -0.1995,
+          "ci_high": 0.0955
         },
         {
           "cue": "you_rate",
-          "coefficient": 0.0616,
-          "se": 0.0723,
-          "p": 0.3943,
-          "ci_low": -0.0802,
-          "ci_high": 0.2034
+          "coefficient": 0.0534,
+          "se": 0.0702,
+          "p": 0.4468,
+          "ci_low": -0.0841,
+          "ci_high": 0.1909
         },
         {
           "cue": "gratitude",
-          "coefficient": 0.0948,
-          "se": 0.0688,
-          "p": 0.1684,
-          "ci_low": -0.0401,
-          "ci_high": 0.2297
+          "coefficient": 0.0907,
+          "se": 0.0665,
+          "p": 0.1727,
+          "ci_low": -0.0397,
+          "ci_high": 0.2212
         },
         {
           "cue": "gilbert_score",
-          "coefficient": 0.0594,
-          "se": 0.0738,
-          "p": 0.4209,
-          "ci_low": -0.0852,
-          "ci_high": 0.204
+          "coefficient": 0.0912,
+          "se": 0.07,
+          "p": 0.1925,
+          "ci_low": -0.046,
+          "ci_high": 0.2284
         },
         {
           "cue": "log_words",
-          "coefficient": 0.251,
-          "se": 0.0757,
-          "p": 0.0009,
-          "ci_low": 0.1026,
-          "ci_high": 0.3993
+          "coefficient": 0.2653,
+          "se": 0.0728,
+          "p": 0.0003,
+          "ci_low": 0.1227,
+          "ci_high": 0.408
         }
       ]
     },

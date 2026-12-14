@@ -1,26 +1,26 @@
 {
   "accuracy_by_label": {
     "real email": {
-      "n": 1001,
-      "accuracy": 0.3572,
-      "ci_low": 0.3279,
-      "ci_high": 0.3873,
-      "kappa": 0.0286,
+      "n": 1074,
+      "accuracy": 0.3632,
+      "ci_low": 0.3352,
+      "ci_high": 0.3918,
+      "kappa": 0.0385,
       "confusion": {
         "up": {
-          "up": 120,
-          "lateral": 232,
-          "down": 44
+          "up": 136,
+          "lateral": 239,
+          "down": 42
         },
         "lateral": {
-          "up": 96,
-          "lateral": 179,
-          "down": 79
+          "up": 108,
+          "lateral": 200,
+          "down": 83
         },
         "down": {
-          "up": 63,
-          "lateral": 122,
-          "down": 66
+          "up": 65,
+          "lateral": 134,
+          "down": 67
         }
       }
     },
@@ -123,27 +123,27 @@
   },
   "vs_real": {
     "llama3.2:3b": {
-      "difference": -0.0016,
-      "ci_low": -0.0384,
-      "ci_high": 0.0352,
-      "p": 0.944
+      "difference": -0.0076,
+      "ci_low": -0.0452,
+      "ci_high": 0.0286,
+      "p": 0.682
     },
     "gpt-oss-20b": {
-      "difference": 0.05,
-      "ci_low": 0.0126,
-      "ci_high": 0.0871,
-      "p": 0.006
+      "difference": 0.044,
+      "ci_low": 0.01,
+      "ci_high": 0.0809,
+      "p": 0.015
     },
     "gpt-oss-120b": {
-      "difference": 0.0782,
-      "ci_low": 0.0393,
-      "ci_high": 0.1155,
+      "difference": 0.0722,
+      "ci_low": 0.0341,
+      "ci_high": 0.1095,
       "p": 0.0
     },
     "qwen3.8-27b": {
-      "difference": 0.122,
-      "ci_low": 0.0847,
-      "ci_high": 0.1576,
+      "difference": 0.116,
+      "ci_low": 0.08,
+      "ci_high": 0.1533,
       "p": 0.0
     }
   },

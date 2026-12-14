@@ -36,13 +36,12 @@ from sklearn.metrics import cohen_kappa_score
 
 from thesis.analysis.hierarchy import fit_direction_fixed_effects, fit_direction_mixed_model
 from thesis.analysis.judge_swap import client_for_model
-from thesis.analysis.q1_real import load_bodies
+from thesis.analysis.q1_real import EMAILS_PATH, load_bodies
 from thesis.analysis.role_inference import (
     GENERATING_GRIDS,
-    REAL_SAMPLE_SEED,
     build_absolute_items_from_grid,
     build_absolute_items_from_real_email,
-    sample_real_directions,
+    judged_real_directions,
 )
 from thesis.judge.prompt import JudgeItem, render_item_block
 from thesis.llm.base import CompletionRequest, Message
@@ -51,7 +50,7 @@ from thesis.llm.cost import CostLedger, LedgerEntry
 from thesis.llm.ollama_client import OllamaClient, OllamaUnavailableError
 from thesis.llm.openai_compatible import ModelGenerationError
 from thesis.logging_setup import configure_logging, get_logger
-from thesis.paths import CACHE_DIR, COST_LEDGER, INTERIM_DIR, MANIFESTS_DIR, ensure_dirs
+from thesis.paths import CACHE_DIR, COST_LEDGER, MANIFESTS_DIR, ensure_dirs
 
 log = get_logger(__name__)
 
@@ -207,13 +206,10 @@ def build_sources(
     """The tone sample: items per source, the real-email measures, and each
     writer's draw-1 grid. The same seed gives nested samples, so a larger
     run contains the pilot."""
-    real_emails = pd.read_parquet(INTERIM_DIR / "q1_real_emails.parquet").drop_duplicates(
-        subset="message_uid"
-    )
-    layer1 = sample_real_directions(
-        real_emails[["message_uid", "direction"]], n=1000, seed=REAL_SAMPLE_SEED
-    )
-    real_pick = balanced_sample(layer1, per_direction=per_direction, seed=PILOT_SEED)
+    real_emails = pd.read_parquet(EMAILS_PATH).drop_duplicates(subset="message_uid")
+    # The real side is the frozen list of already-scored emails, not a new
+    # draw of per_direction emails (see judged_real_directions).
+    real_pick = judged_real_directions("tone")
     real_items, _ = build_absolute_items_from_real_email(
         load_bodies(real_pick["message_uid"]), real_pick
     )

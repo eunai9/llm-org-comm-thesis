@@ -46,7 +46,7 @@ from thesis.analysis.blinding import strip_identity
 from thesis.analysis.draw_stability import DecisionStability, decision_stability_n
 from thesis.analysis.judge_swap import client_for_model
 from thesis.analysis.plots import plot_effect_intervals
-from thesis.analysis.q1_real import load_bodies
+from thesis.analysis.q1_real import EMAILS_PATH, load_bodies
 from thesis.judge.prompt import JudgeItem, render_item_block
 from thesis.llm.base import CompletionRequest, CompletionResponse, Message, Provider
 from thesis.llm.cache import ResponseCache, cache_key
@@ -502,12 +502,34 @@ def sample_real_directions(directions: pd.DataFrame, *, n: int | None, seed: int
     """
     if n is None:
         return directions
+    # Sort first: the benchmark file's row order is not fixed, and without
+    # this the same seed picks different emails on different runs.
+    directions = directions.sort_values("message_uid")
     share = n / len(directions)
     parts = [
         group.sample(n=round(len(group) * share), random_state=seed)
         for _, group in directions.groupby("direction", sort=True)
     ]
     return pd.concat(parts).sort_values("message_uid").reset_index(drop=True)
+
+
+JUDGED_REAL_PATH: Path = MANIFESTS_DIR / "judged_real_emails.json"
+
+
+def judged_real_directions(kind: str) -> pd.DataFrame:
+    r"""Benchmark emails the judges already scored, with their current direction.
+
+    \`\`kind\`\` is "layer1" or "tone". The lists were read from the judge cache
+    on 2026-12-14 and frozen, because the original draws cannot be repeated:
+    the benchmark file's row order is not fixed, so the same seed picks other
+    emails. Emails no longer in the benchmark are dropped.
+    """
+    uids = set(json.loads(JUDGED_REAL_PATH.read_text(encoding="utf-8"))[kind])
+    current = pd.read_parquet(EMAILS_PATH)[["message_uid", "direction"]].drop_duplicates(
+        subset="message_uid"
+    )
+    kept = current[current["message_uid"].isin(uids)]
+    return kept.sort_values("message_uid").reset_index(drop=True)
 
 
 def _slug(model: str) -> str:
@@ -537,7 +559,8 @@ def main() -> None:
         "--real-sample",
         type=int,
         default=None,
-        help="Score a fixed-seed sample of this many real emails instead of all of them.",
+        help="Score a new fixed-seed sample of this many real emails instead of the "
+        "frozen list of already-scored ones (judged_real_emails.json).",
     )
     args = parser.parse_args()
 
@@ -620,19 +643,17 @@ def main() -> None:
         )
         metrics_by_label[label] = summarize_absolute(results)
 
-    real_emails = pd.read_parquet(INTERIM_DIR / "q1_real_emails.parquet")
-    # q1_real_emails.parquet concatenates two overlapping samples ("strict"
-    # is a subset of "loose"), so a message in both appears as two rows with
-    # the same message_uid and direction. Deduplicating here is required,
-    # not optional: load_bodies already returns one row per unique uid
-    # (it dedupes internally), so merging against the undeduplicated
-    # directions table would double every strict-sample message's item,
-    # double-counting roughly 2,200 of the 3,000 real emails.
-    real_directions = sample_real_directions(
-        real_emails[["message_uid", "direction"]].drop_duplicates(subset="message_uid"),
-        n=args.real_sample,
-        seed=REAL_SAMPLE_SEED,
-    )
+    # Both helpers deduplicate by message_uid: the benchmark file stacks the
+    # strict and loose samples, which overlap.
+    if args.real_sample is None:
+        real_directions = judged_real_directions("layer1")
+    else:
+        current = pd.read_parquet(EMAILS_PATH)[["message_uid", "direction"]]
+        real_directions = sample_real_directions(
+            current.drop_duplicates(subset="message_uid"),
+            n=args.real_sample,
+            seed=REAL_SAMPLE_SEED,
+        )
     real_bodies = load_bodies(real_directions["message_uid"])
     real_items, real_truth = build_absolute_items_from_real_email(real_bodies, real_directions)
     real_results, real_summary = run_role_inference_absolute(
