@@ -191,3 +191,44 @@ def test_title_rank_table_is_a_monotone_ladder() -> None:
     table = load_title_rank_table(ranks_path)
     used_ranks = {rank for rank, _label in table.values()}
     assert used_ranks == {1, 2, 3, 4, 5, 6}
+
+
+# --------------------------------------------------------- hand-checked overrides
+
+
+def test_overrides_add_split_and_remove_addresses() -> None:
+    from thesis.data.roles import AddressOverride
+
+    employees = [
+        employee(1, "Mark E. Taylor", department="Legal", title="VP"),
+        employee(2, "Michael E. Taylor", title="Trader"),
+        employee(3, "Kenneth Lay", title="CEO"),
+    ]
+    ranks = {"VP": (4, "Vice President"), "Trader": (1, "Employee"), "CEO": (6, "President/CEO")}
+    owners = [
+        MailboxOwner("taylor-m", "mark.taylor@x", ("mark.taylor@x", "e.taylor@x"), (), 10),
+        MailboxOwner("lay-k", "kenneth.lay@x", ("kenneth.lay@x", "assistant@x"), (), 10),
+    ]
+    overrides = [
+        AddressOverride("taylor-m", "mark.taylor@x", "Mark E. Taylor", "split"),
+        AddressOverride("taylor-m", "e.taylor@x", "Michael E. Taylor", "split"),
+        AddressOverride("lay-k", "assistant@x", None, "assistant"),
+    ]
+
+    plain, _ = build_role_index(employees, owners, ranks)
+    fixed, _ = build_role_index(employees, owners, ranks, overrides)
+
+    assert "mark.taylor@x" not in plain  # two Taylors share the key, so neither matched
+    assert "assistant@x" in plain
+    assert fixed["mark.taylor@x"].seniority_rank == 4
+    assert fixed["e.taylor@x"].employee_id == 2
+    assert "assistant@x" not in fixed
+    assert fixed["kenneth.lay@x"].seniority_rank == 6
+
+
+def test_real_override_table_names_listed_employees() -> None:
+    from thesis.data.roles import load_address_overrides
+
+    names = {e.full_name.strip() for e in load_employees()}
+    for item in load_address_overrides():
+        assert item.employee is None or item.employee in names

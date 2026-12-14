@@ -66,7 +66,12 @@ from thesis.config import load_config
 from thesis.data.features import extract_features, extract_sentence_features
 from thesis.data.identity import resolve_owners
 from thesis.data.power import FEATURES_PATH
-from thesis.data.roles import build_role_index, load_employees, load_title_rank_table
+from thesis.data.roles import (
+    build_role_index,
+    load_address_overrides,
+    load_employees,
+    load_title_rank_table,
+)
 from thesis.data.sampling import eligible_pool
 from thesis.logging_setup import configure_logging, get_logger
 from thesis.paths import (
@@ -84,6 +89,9 @@ EMAILS_PATH: Path = INTERIM_DIR / "q1_real_emails.parquet"
 SENTENCES_PATH: Path = INTERIM_DIR / "q1_real_sentences.parquet"
 THREADS_PATH: Path = INTERIM_DIR / "threads.parquet"
 MANIFEST_PATH: Path = MANIFESTS_DIR / "q1_real.json"
+EMAILS_RECOVERED_PATH: Path = INTERIM_DIR / "q1_real_emails_recovered.parquet"
+SENTENCES_RECOVERED_PATH: Path = INTERIM_DIR / "q1_real_sentences_recovered.parquet"
+MANIFEST_RECOVERED_PATH: Path = MANIFESTS_DIR / "q1_real_recovered.json"
 
 DIRECTIONS: tuple[str, ...] = ("down", "lateral", "up")
 REFERENCE = "lateral"
@@ -122,10 +130,17 @@ SIMULATOR_LEVELS: dict[str, dict[str, float]] = {
 _PLOT_LEVELS: tuple[str, ...] = ("writing down", "writing to a peer", "writing up")
 
 
-def load_people(messages_glob: str = MESSAGES_PARQUET_GLOB) -> dict[str, tuple[int, int]]:
-    """address -> (seniority rank, employee id), from roles.py's own join."""
+def load_people(
+    messages_glob: str = MESSAGES_PARQUET_GLOB, *, recovered: bool = False
+) -> dict[str, tuple[int, int]]:
+    """address -> (seniority rank, employee id), from roles.py's own join.
+
+    ``recovered`` adds the hand-checked address fixes in
+    ``data/external/address_overrides.csv``.
+    """
+    overrides = load_address_overrides() if recovered else ()
     role_index, _ = build_role_index(
-        load_employees(), resolve_owners(messages_glob), load_title_rank_table()
+        load_employees(), resolve_owners(messages_glob), load_title_rank_table(), overrides
     )
     return {
         address: (role.seniority_rank, role.employee_id) for address, role in role_index.items()
@@ -539,13 +554,14 @@ def run_q1_real(
     messages_glob: str = MESSAGES_PARQUET_GLOB,
     emails_out: Path = EMAILS_PATH,
     sentences_out: Path = SENTENCES_PATH,
+    recovered: bool = False,
 ) -> dict[str, Any]:
     """Select, measure and fit everything. Returns the manifest as a dict.
     Writes the per-email and per-sentence tables, without text, to
     ``data/interim``."""
     config = load_config()
     corpus = config.data.corpus
-    people = load_people(messages_glob)
+    people = load_people(messages_glob, recovered=recovered)
     pool = eligible_pool(messages_glob, config, {a: r for a, (r, _) in people.items()})
     rows = load_to_rows(
         people,
@@ -805,18 +821,34 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", default=str(MANIFEST_PATH))
     parser.add_argument("--figures-dir", default=str(DOCS_FIGURES_DIR))
+    parser.add_argument(
+        "--recovered",
+        action="store_true",
+        help="apply data/external/address_overrides.csv; writes *_recovered outputs",
+    )
     args = parser.parse_args()
 
     configure_logging()
     ensure_dirs()
 
-    manifest = run_q1_real()
-    manifest_path = Path(args.manifest)
+    if args.recovered:
+        manifest = run_q1_real(
+            emails_out=EMAILS_RECOVERED_PATH,
+            sentences_out=SENTENCES_RECOVERED_PATH,
+            recovered=True,
+        )
+        manifest_path = MANIFEST_RECOVERED_PATH
+        figures_dir = Path(args.figures_dir) / "q1_real_recovered"
+    else:
+        manifest = run_q1_real()
+        manifest_path = Path(args.manifest)
+        figures_dir = Path(args.figures_dir)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    figures = plot_comparison(manifest, Path(args.figures_dir))
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    figures = plot_comparison(manifest, figures_dir)
     print(format_report(manifest))
     log.info("wrote %s and %d figures", manifest_path, len(figures))
 

@@ -1,0 +1,43 @@
+mailbox,address,employee,reason
+crandell-s,sean.crandall@enron.com,Sean Crandall,spelling: mailbox key differs from the listed name
+merriss-s,steven.merris@enron.com,Steven Merris,spelling: mailbox key differs from the listed name
+meyers-a,albert.meyers@enron.com,Bert Meyers,spelling: signs as Bert Meyers (Albert)
+mims-thurston-p,patrice.mims@enron.com,Patrice L. Mims,spelling: mailbox key differs from the listed name
+mims-thurston-p,l..mims@enron.com,Patrice L. Mims,spelling: display name Mims Patrice L.
+rodrique-r,robin.rodrigue@enron.com,Robin Rodrigue,spelling: mailbox key differs from the listed name
+weldon-c,charles.weldon@enron.com,V Charles Weldon,spelling: key uses the middle name
+weldon-c,v.weldon@enron.com,V Charles Weldon,spelling: key uses the middle name
+williams-w3,bill.williams@enron.com,Bill Williams III,spelling: display name Williams III Bill
+campbell-l,larry.campbell@enron.com,Larry F. Campbell,ambiguous: list has Larry Campbell and Larry F. Campbell with the same title; display name Larry F Campbell
+campbell-l,f..campbell@enron.com,Larry F. Campbell,ambiguous: display name Campbell Larry F.
+dean-c,clint.dean@enron.com,Clint Dean,ambiguous: display name Clint Dean
+dean-c,craig.dean@enron.com,Craig Dean,ambiguous: display name Dean Craig
+gay-r,randall.gay@enron.com,Randall L. Gay,ambiguous: display name Randall L Gay
+gay-r,l..gay@enron.com,Randall L. Gay,ambiguous: display name Gay Randall L.
+hernandez-j,juan.hernandez@enron.com,Juan Hernandez,ambiguous: display name Juan Hernandez
+hernandez-j,judy.hernandez@enron.com,Judy Hernandez,ambiguous: display name Judy Hernandez
+hodge-j,john.hodge@enron.com,John Hodge,ambiguous: display name John Hodge
+hodge-j,t..hodge@enron.com,Jeffrey T. Hodge,ambiguous: display name Hodge Jeffrey T.
+mcconnell-m,mike.mcconnell@enron.com,Mike McConnell,ambiguous: display name Mike McConnell
+mcconnell-m,mark.mcconnell@enron.com,Mark McConnell,ambiguous: display name McConnell Mark
+mcconnell-m,cathy.phillips@enron.com,,assistant: display name Cathy Phillips
+scott-s,m..scott@enron.com,Susan M. Scott,ambiguous: display name Scott Susan M.
+scott-s,susan.scott@enron.com,,ambiguous: display names Susan M Scott and Susan Scott both send from it
+taylor-m,.taylor@enron.com,Mark E. Taylor,ambiguous: display name Taylor Mark E (Legal)
+taylor-m,mark.taylor@enron.com,Mark E. Taylor,ambiguous: display name Mark Taylor
+taylor-m,e.taylor@enron.com,Michael E. Taylor,ambiguous: display name Taylor Michael E
+whalley-g,greg.whalley@enron.com,Greg Whalley,duplicate mailbox: also in whalley-l so it was dropped as contested
+panus-s,stephanie.panus@enron.com,Stephanie Panus,duplicate mailbox: also in phanis-s so it was dropped as contested
+whalley-g,liz.taylor@enron.com,,assistant: display name Liz M Taylor
+lay-k,rosalee.fleming@enron.com,,assistant: display name Rosalee Fleming
+skilling-j,sherri.sera@enron.com,,assistant: display name Sherri Sera
+skilling-j,joannie.williamson@enron.com,,assistant: display name Joannie Williamson
+skilling-j,sherri.reinartz@enron.com,,assistant: display name Sherri Reinartz
+skilling-j,katherine.brown@enron.com,,assistant: display name Katherine Brown
+delainey-d,kay.chapman@enron.com,,assistant: display name Kay Chapman
+delainey-d,beverly.stephens@enron.com,,assistant: display name Beverly Stephens
+lavorato-j,kimberly.hillis@enron.com,,assistant: display name Kimberly Hillis
+horton-s,cindy.stark@enron.com,,assistant: display name Cindy Stark
+hain-m,lysa.akin@enron.com,,assistant: display name Lysa Akin
+beck-s,patti.thompson@enron.com,,assistant: display name Patti Thompson
+fischer-m,mark.fisher@enron.com,,different person: display name Mark Fisher in Mary Fischer's mailbox

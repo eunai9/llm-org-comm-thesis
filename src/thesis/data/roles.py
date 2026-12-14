@@ -42,6 +42,7 @@ log = get_logger(__name__)
 
 EMPLOYEES_PATH = EXTERNAL_DIR / "enron_employees.tsv"
 TITLE_RANK_PATH = EXTERNAL_DIR / "title_to_rank.csv"
+ADDRESS_OVERRIDES_PATH = EXTERNAL_DIR / "address_overrides.csv"
 
 _SUFFIXES = re.compile(r"\b(jr|sr|ii|iii|iv)\.?$", re.IGNORECASE)
 _NON_ALPHA = re.compile(r"[^a-z]")
@@ -174,8 +175,13 @@ def build_role_index(
     employees: Sequence[Employee],
     owners: Sequence[MailboxOwner],
     title_ranks: dict[str, tuple[int, str]],
+    overrides: Sequence[AddressOverride] = (),
 ) -> tuple[dict[str, RoleInfo], MatchResult]:
-    """Build address -> :class:`RoleInfo` for every address of a matched mailbox."""
+    """Build address -> :class:`RoleInfo` for every address of a matched mailbox.
+
+    ``overrides`` are applied last. The default (none) is the frozen join that
+    the samples and personas were built from.
+    """
     match = match_employees(employees, owners)
     address_to_mailbox = owner_address_index(owners)
 
@@ -199,7 +205,68 @@ def build_role_index(
         for address, mailbox in address_to_mailbox.items()
         if mailbox in by_mailbox_role
     }
+    if overrides:
+        role_index = apply_address_overrides(role_index, employees, title_ranks, overrides)
     return role_index, match
+
+
+@dataclass(frozen=True, slots=True)
+class AddressOverride:
+    """One hand-checked fix: give an address to a listed employee, or to no one."""
+
+    mailbox: str
+    address: str
+    employee: str | None
+    reason: str
+
+
+def load_address_overrides(path: Path = ADDRESS_OVERRIDES_PATH) -> list[AddressOverride]:
+    """Load the hand-made address table. An empty employee means: no rank."""
+    with path.open(newline="", encoding="utf-8") as handle:
+        return [
+            AddressOverride(
+                mailbox=row["mailbox"],
+                address=row["address"],
+                employee=row["employee"].strip() or None,
+                reason=row["reason"],
+            )
+            for row in csv.DictReader(handle)
+        ]
+
+
+def apply_address_overrides(
+    role_index: dict[str, RoleInfo],
+    employees: Sequence[Employee],
+    title_ranks: dict[str, tuple[int, str]],
+    overrides: Sequence[AddressOverride],
+) -> dict[str, RoleInfo]:
+    """Return a copy of ``role_index`` with each override applied.
+
+    The mailbox-key join cannot resolve misspelled keys, keys shared by two
+    listed people, mailboxes stored twice, or an assistant sending from the
+    boss's mailbox. These were decided by hand from display names and
+    signatures only, before any result was recomputed.
+    """
+    by_name = {e.full_name.strip(): e for e in employees}
+    fixed = dict(role_index)
+    for item in overrides:
+        if item.employee is None:
+            fixed.pop(item.address, None)
+            continue
+        employee = by_name[item.employee]
+        rank, label = title_ranks[employee.title]
+        fixed[item.address] = RoleInfo(
+            employee_id=employee.employee_id,
+            full_name=employee.full_name.strip(),
+            mailbox=item.mailbox,
+            department=employee.department,
+            department_long=employee.department_long,
+            title=employee.title,
+            seniority_rank=rank,
+            rank_label=label,
+            given_seniority=employee.given_seniority,
+        )
+    return fixed
 
 
 def rank_label_relation(rows: Sequence[RoleInfo]) -> dict[str, dict[str, int]]:
