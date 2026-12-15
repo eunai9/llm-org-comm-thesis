@@ -1,0 +1,409 @@
+{
+  "n_strict": 2706,
+  "tone": {
+    "openai/gpt-oss-120b@low": {
+      "earlier": {
+        "n": 720,
+        "n_invalid": 0,
+        "n_by_direction": {
+          "down": 238,
+          "lateral": 240,
+          "up": 242
+        },
+        "n_senders": 92,
+        "mixed": {
+          "down": {
+            "coefficient": 0.183,
+            "p": 0.226354
+          },
+          "up": {
+            "coefficient": -0.006,
+            "p": 0.964423
+          }
+        },
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.238,
+            "p": 0.168066
+          },
+          "up": {
+            "coefficient": 0.1368,
+            "p": 0.470982
+          }
+        },
+        "mean_by_direction": {
+          "down": 3.16,
+          "lateral": 3.004,
+          "up": 2.884
+        }
+      },
+      "earlier_strict_only": {
+        "n": 535,
+        "n_invalid": 0,
+        "n_by_direction": {
+          "down": 184,
+          "lateral": 176,
+          "up": 175
+        },
+        "n_senders": 88,
+        "mixed": {
+          "down": {
+            "coefficient": 0.1474,
+            "p": 0.380734
+          },
+          "up": {
+            "coefficient": -0.0923,
+            "p": 0.548069
+          }
+        },
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.203,
+            "p": 0.261535
+          },
+          "up": {
+            "coefficient": -0.0127,
+            "p": 0.959366
+          }
+        },
+        "mean_by_direction": {
+          "down": 3.103,
+          "lateral": 2.903,
+          "up": 2.749
+        }
+      },
+      "full_strict": {
+        "n": 653,
+        "n_invalid": 0,
+        "n_by_direction": {
+          "down": 213,
+          "lateral": 225,
+          "up": 215
+        },
+        "n_senders": 100,
+        "mixed": {
+          "down": {
+            "coefficient": 0.1874,
+            "p": 0.210941
+          },
+          "up": {
+            "coefficient": -0.0997,
+            "p": 0.458668
+          }
+        },
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.2504,
+            "p": 0.209482
+          },
+          "up": {
+            "coefficient": -0.0307,
+            "p": 0.883045
+          }
+        },
+        "mean_by_direction": {
+          "down": 3.146,
+          "lateral": 2.862,
+          "up": 2.721
+        }
+      }
+    },
+    "openai/gpt-oss-20b@low": {
+      "earlier": {
+        "n": 720,
+        "n_invalid": 0,
+        "n_by_direction": {
+          "down": 238,
+          "lateral": 240,
+          "up": 242
+        },
+        "n_senders": 92,
+        "mixed": {
+          "down": {
+            "coefficient": 0.0933,
+            "p": 0.623022
+          },
+          "up": {
+            "coefficient": -0.0787,
+            "p": 0.64188
+          }
+        },
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.1298,
+            "p": 0.485249
+          },
+          "up": {
+            "coefficient": 0.0302,
+            "p": 0.863953
+          }
+        },
+        "mean_by_direction": {
+          "down": 3.66,
+          "lateral": 3.562,
+          "up": 3.393
+        }
+      },
+      "earlier_strict_only": {
+        "n": 535,
+        "n_invalid": 0,
+        "n_by_direction": {
+          "down": 184,
+          "lateral": 176,
+          "up": 175
+        },
+        "n_senders": 88,
+        "mixed": {
+          "down": {
+            "coefficient": -0.0284,
+            "p": 0.894903
+          },
+          "up": {
+            "coefficient": -0.219,
+            "p": 0.259363
+          }
+        },
+        "fixed_effects": {
+          "down": {
+            "coefficient": -0.0901,
+            "p": 0.709546
+          },
+          "up": {
+            "coefficient": -0.235,
+            "p": 0.318449
+          }
+        },
+        "mean_by_direction": {
+          "down": 3.44,
+          "lateral": 3.369,
+          "up": 3.149
+        }
+      },
+      "full_strict": {
+        "n": 736,
+        "n_invalid": 0,
+        "n_by_direction": {
+          "down": 221,
+          "lateral": 262,
+          "up": 253
+        },
+        "n_senders": 102,
+        "mixed": {
+          "down": {
+            "coefficient": 0.1808,
+            "p": 0.329657
+          },
+          "up": {
+            "coefficient": -0.0553,
+            "p": 0.733679
+          }
+        },
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.2143,
+            "p": 0.401457
+          },
+          "up": {
+            "coefficient": -0.0022,
+            "p": 0.992005
+          }
+        },
+        "mean_by_direction": {
+          "down": 3.529,
+          "lateral": 3.294,
+          "up": 3.194
+        }
+      }
+    }
+  },
+  "layer1": {
+    "earlier": {
+      "n": 1074,
+      "accuracy": 0.3632,
+      "ci_low": 0.3353,
+      "ci_high": 0.3912,
+      "kappa": 0.0385,
+      "confusion": {
+        "up": {
+          "up": 136,
+          "lateral": 239,
+          "down": 42
+        },
+        "lateral": {
+          "up": 108,
+          "lateral": 200,
+          "down": 83
+        },
+        "down": {
+          "up": 65,
+          "lateral": 134,
+          "down": 67
+        }
+      },
+      "n_invalid": 0,
+      "recall": {
+        "down": 0.2519,
+        "lateral": 0.5115,
+        "up": 0.3261
+      }
+    },
+    "earlier_strict_only": {
+      "n": 813,
+      "accuracy": 0.3779,
+      "ci_low": 0.3465,
+      "ci_high": 0.4107,
+      "kappa": 0.0594,
+      "confusion": {
+        "up": {
+          "up": 100,
+          "lateral": 178,
+          "down": 30
+        },
+        "lateral": {
+          "up": 81,
+          "lateral": 159,
+          "down": 58
+        },
+        "down": {
+          "up": 48,
+          "lateral": 102,
+          "down": 57
+        }
+      },
+      "n_invalid": 0,
+      "recall": {
+        "down": 0.2754,
+        "lateral": 0.5336,
+        "up": 0.3247
+      }
+    },
+    "full_strict": {
+      "n": 813,
+      "accuracy": 0.3779,
+      "ci_low": 0.3465,
+      "ci_high": 0.4105,
+      "kappa": 0.0594,
+      "confusion": {
+        "up": {
+          "up": 100,
+          "lateral": 178,
+          "down": 30
+        },
+        "lateral": {
+          "up": 81,
+          "lateral": 159,
+          "down": 58
+        },
+        "down": {
+          "up": 48,
+          "lateral": 102,
+          "down": 57
+        }
+      },
+      "n_invalid": 0,
+      "recall": {
+        "down": 0.2754,
+        "lateral": 0.5336,
+        "up": 0.3247
+      }
+    }
+  },
+  "layer1_models": {
+    "llama3.2:3b": {
+      "n": 1440,
+      "accuracy": 0.3556,
+      "ci_low": 0.3328,
+      "ci_high": 0.3778,
+      "kappa": 0.0333,
+      "confusion": {
+        "up": {
+          "up": 114,
+          "lateral": 291,
+          "down": 75
+        },
+        "lateral": {
+          "up": 114,
+          "lateral": 293,
+          "down": 73
+        },
+        "down": {
+          "up": 120,
+          "lateral": 255,
+          "down": 105
+        }
+      }
+    },
+    "gpt-oss-20b": {
+      "n": 1428,
+      "accuracy": 0.4072,
+      "ci_low": 0.3852,
+      "ci_high": 0.4293,
+      "kappa": 0.1108,
+      "confusion": {
+        "up": {
+          "up": 89,
+          "lateral": 324,
+          "down": 64
+        },
+        "lateral": {
+          "up": 66,
+          "lateral": 342,
+          "down": 67
+        },
+        "down": {
+          "up": 52,
+          "lateral": 274,
+          "down": 150
+        }
+      }
+    },
+    "gpt-oss-120b": {
+      "n": 1440,
+      "accuracy": 0.4354,
+      "ci_low": 0.4108,
+      "ci_high": 0.4595,
+      "kappa": 0.1531,
+      "confusion": {
+        "up": {
+          "up": 150,
+          "lateral": 276,
+          "down": 54
+        },
+        "lateral": {
+          "up": 107,
+          "lateral": 311,
+          "down": 62
+        },
+        "down": {
+          "up": 85,
+          "lateral": 229,
+          "down": 166
+        }
+      }
+    },
+    "qwen3.8-27b": {
+      "n": 1440,
+      "accuracy": 0.4792,
+      "ci_low": 0.4567,
+      "ci_high": 0.5017,
+      "kappa": 0.2188,
+      "confusion": {
+        "up": {
+          "up": 85,
+          "lateral": 235,
+          "down": 160
+        },
+        "lateral": {
+          "up": 37,
+          "lateral": 238,
+          "down": 205
+        },
+        "down": {
+          "up": 18,
+          "lateral": 95,
+          "down": 367
+        }
+      }
+    }
+  }
+}

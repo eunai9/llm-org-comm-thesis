@@ -7,7 +7,9 @@ Corpus (Danescu-Niculescu-Mizil et al., 2013). Those labels come from human
 ratings. The score is the model's probability that the email is polite.
 
 The emails are the tone judge's sample (:func:`thesis.analysis.tone_judge.
-build_sources`), so the two scores can be compared email by email. The
+build_sources`), so the two scores can be compared email by email. With
+``--real-set strict`` the real emails are the full strict benchmark instead,
+and the generated replies keep their tone-sample scores. The
 direction contrasts are fitted as for the tone score. The gpt-oss-120b tone
 scores are read from the response cache only; no API call is made.
 
@@ -27,6 +29,8 @@ import pandas as pd
 from scipy import stats
 
 from thesis.analysis.hierarchy import fit_direction_fixed_effects, fit_direction_mixed_model
+from thesis.analysis.q1_real import load_bodies
+from thesis.analysis.role_inference import build_absolute_items_from_real_email
 from thesis.analysis.tone_judge import (
     DEFAULT_JUDGE_MODEL,
     InvalidToneResponseError,
@@ -45,6 +49,8 @@ log = get_logger(__name__)
 POLITENESS_MODEL = "Genius1237/xlm-roberta-large-tydip"
 MANIFEST_PATH = MANIFESTS_DIR / "politeness_250.json"
 SCORES_PATH = INTERIM_DIR / "politeness_250.parquet"
+STRICT_MANIFEST_PATH = MANIFESTS_DIR / "politeness_strict.json"
+STRICT_SCORES_PATH = INTERIM_DIR / "politeness_strict.parquet"
 # Most scores sit near 1, so the log-odds are fitted too: they spread out
 # differences that the probability squeezes at the top.
 OUTCOMES = ("politeness", "politeness_logit")
@@ -87,28 +93,55 @@ def cached_tone_scores(items: list[JudgeItem], cache_store: ResponseCache) -> di
     return scores
 
 
+def strict_real_items(real_emails: pd.DataFrame) -> list[JudgeItem]:
+    """One item per email of the strict real-email benchmark."""
+    strict = real_emails[real_emails["sample"] == "strict"]
+    items, _ = build_absolute_items_from_real_email(
+        load_bodies(strict["message_uid"]), strict[["message_uid", "direction"]]
+    )
+    return items
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--per-direction", type=int, default=250)
-    parser.add_argument("--out", default=str(MANIFEST_PATH))
+    parser.add_argument(
+        "--real-set",
+        choices=["tone", "strict"],
+        default="tone",
+        help="Real emails: the tone judge's sample, or the full strict benchmark. "
+        "With strict, the generated replies' scores are read from the tone-sample run.",
+    )
+    parser.add_argument("--out", default=None, help="Manifest path (default by --real-set).")
     parser.add_argument(
         "--scores",
-        default=str(SCORES_PATH),
-        help="Per-email scores. Reused if the file exists, so only the model fits rerun.",
+        default=None,
+        help="Per-email scores (default by --real-set). Reused if the file exists, "
+        "so only the model fits rerun.",
     )
     args = parser.parse_args()
+    strict = args.real_set == "strict"
+    out = Path(args.out or (STRICT_MANIFEST_PATH if strict else MANIFEST_PATH))
+    scores_path = Path(args.scores or (STRICT_SCORES_PATH if strict else SCORES_PATH))
 
     configure_logging()
     ensure_dirs()
     cache_store = ResponseCache(CACHE_DIR)
     sources, real_emails, grids = build_sources(args.per_direction)
+    if strict:
+        sources["real email"] = strict_real_items(real_emails)
 
-    scores_path = Path(args.scores)
     if scores_path.exists():
         scores = pd.read_parquet(scores_path)
     else:
         parts = []
+        if strict:
+            # The generated replies are the same as in the tone-sample run.
+            earlier = pd.read_parquet(SCORES_PATH)
+            parts.append(earlier[earlier["source"] != "real email"])
         for label, items in sources.items():
+            if strict and label != "real email":
+                continue
             part = pd.DataFrame(
                 {
                     "source": label,
@@ -127,6 +160,7 @@ def main() -> None:
     manifest: dict[str, Any] = {
         "model": POLITENESS_MODEL,
         "per_direction": args.per_direction,
+        "real_set": args.real_set,
         "scores_file": scores_path.name,
     }
     results: dict[str, Any] = {}
@@ -170,8 +204,8 @@ def main() -> None:
         results[label] = entry
         log.info("%s: %s", label, entry)
     manifest["results"] = results
-    Path(args.out).write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    log.info("wrote %s", args.out)
+    out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    log.info("wrote %s", out)
 
 
 if __name__ == "__main__":

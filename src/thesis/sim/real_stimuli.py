@@ -11,18 +11,20 @@ nothing real to run on -- built and tested against synthetic data, but idle.
 
 This module builds that pairing, from data the project already has:
 ``S_shots`` (200 real threads, each stimulus = the thread's first message)
-and ``S_real_eval`` (the real reply inside each of those same threads,
-sampled specifically so the two align -- see ``sampling.py``). For each
-thread, this reuses the persona whose (seniority_rank, department) matches
-the *real replier's* actual role, and asks it to answer the exact same
-incoming message the real person answered.
+and ``S_real_eval`` (the real replies inside those same threads, sampled
+specifically so the two align -- see ``sampling.py``). One pair is built per
+real reply, so a thread with several replies gives several pairs, all with
+the same stimulus. For each reply, this reuses the persona whose
+(seniority_rank, department) matches the *real replier's* actual role, and
+asks it to answer the exact same incoming message the real person answered.
 
-**Not every thread can be used.** A real replier at rank 6, or outside
+**Not every reply can be used.** A real replier at rank 6, or outside
 Trading/Legal, has no matching persona -- rank 6 is excluded from personas
 entirely (smallest population, highest memorization risk; see
 ``persona.py``), and only two departments were ever modeled. Rather than
 force a fallback persona that would misrepresent who actually replied, those
-threads are skipped and the count reported, the same honesty this project
+replies are skipped and the count reported (183 of 313 replies are kept,
+from 121 of the 200 threads), the same honesty this project
 has applied to every other real shortfall (``S_real_eval``'s own 302-of-400,
 the memory-generation reflection shortfall, and so on).
 
@@ -107,7 +109,7 @@ def build_real_stimulus_pairs(
     s_shots_path: object = S_SHOTS_PATH,
     s_real_eval_path: object = S_REAL_EVAL_PATH,
 ) -> list[RealStimulusPair]:
-    """Build one pair per usable thread: real stimulus in, ready-to-run cell out.
+    """Build one pair per usable real reply: real stimulus in, ready-to-run cell out.
 
     ``role_by_address`` is the same address -> (rank, department) mapping
     ``derive_personas`` takes, reused here to find the real replier's actual
@@ -226,7 +228,7 @@ def build_real_stimulus_pairs(
         )
 
     log.info(
-        "built %d real-stimulus pair(s); skipped %d thread(s) with no matching persona "
+        "built %d real-stimulus pair(s); skipped %d reply(ies) with no matching persona "
         "(rank 6 or outside Trading/Legal)",
         len(pairs),
         n_skipped_no_persona,
