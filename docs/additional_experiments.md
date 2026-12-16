@@ -1,7 +1,7 @@
 # Additional experiments
 
 A record of experiments added after the main runs. Each one has a plan, then a progress log.
-Progress is updated every 12 hours while a run is going.
+Progress is updated every 12 hours while a run is going. Each experiment has its own progress log.
 
 ---
 
@@ -49,3 +49,49 @@ restarts where it stopped.
 
 **2026-12-16 19:50.** Setup done. `think: false` added for Qwen 3 models, with tests. qwen3:8b
 and qwen3.5:4b pulled. Pilot started for all four models.
+
+**2026-12-16 19:57.** llama3.1:8b pilot: 5 of 30 replies in about 6.5 min, so about 78 s per
+reply.
+
+---
+
+## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
+
+### Plan
+
+**Why.** Sections 2.4 and 2.5 of the results overview used only the real emails the judges had
+scored earlier. Part of those came from the loose benchmark. This run scores every email of the
+strict benchmark (2,706), so the real-email baseline uses the final email set.
+
+**Runs.** All on Groq, free tier.
+
+| Run | Judge | tmux session |
+|---|---|---|
+| Tone (section 2.5) | gpt-oss-120b@low | `full_judges_120b` (tone first, then Layer 1) |
+| Layer 1 (section 2.4) | gpt-oss-120b@low | `full_judges_120b` |
+| Tone, second judge | gpt-oss-20b@low | `full_judges_20b` |
+
+**Limit.** Groq allows about 100 calls per day per model. Emails are scored in a fixed random
+order, so a partial set is a random subset.
+
+**Expected end.** gpt-oss-20b tone: early January. gpt-oss-120b tone and Layer 1: late January.
+
+**When done.** Commit `docs/full_benchmark_judges.md` and
+`outputs/manifests/judges_full_real.json`. Then update sections 2.4, 2.5 and the section 0
+sample-size rows of the results overview.
+
+**How to check.** `python -m thesis.analysis.judges_full_real status`. Logs:
+`logs/full_judges_120b.log`, `logs/full_judges_20b.log`.
+
+### Progress
+
+**2026-12-16 19:57.** Both runs are going.
+
+| Run | Scored | Left |
+|---|---:|---:|
+| Tone, gpt-oss-120b | 740 | 1,966 |
+| Tone, gpt-oss-20b | 823 | 1,883 |
+| Layer 1, gpt-oss-120b | 813 | 1,893 |
+
+Results so far (tone, full strict set): no clear rank effect with either judge. Down vs. peer
++0.16 (p=.38) with gpt-oss-120b and +0.12 (p=.60) with gpt-oss-20b.
