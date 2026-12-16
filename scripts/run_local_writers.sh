@@ -8,6 +8,17 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source .venv/bin/activate
 
+# Retry a failed step up to 20 times, 60 s apart. A request can time out
+# after the laptop wakes from sleep; cached replies make a retry cheap.
+retry() {
+  for attempt in $(seq 1 20); do
+    "$@" && return 0
+    echo "=== $(date -Is) step failed (attempt $attempt), retrying in 60 s"
+    sleep 60
+  done
+  return 1
+}
+
 stage="$1"
 shift
 for model in "$@"; do
@@ -17,9 +28,9 @@ for model in "$@"; do
     python -m thesis.analysis.q1 --local "$model" --design full --limit 30       --progress-every 5 --out "data/interim/pilot_local_${slug}.parquet" \
       || echo "analysis skipped (pilot too small); replies were written"
   else
-    python -m thesis.analysis.pairs --local "$model" --progress-every 20       --out "data/interim/pairs_${slug}.parquet"
-    python -m thesis.analysis.q1 --local "$model" --design full --progress-every 50       --out "data/interim/q1_direction_grid_${slug}_full.parquet"
-    python -m thesis.analysis.q1_personas --model "$model" --design pilot       --out "data/interim/q1_persona_grid_${slug}_pilot.parquet"
+    retry python -m thesis.analysis.pairs --local "$model" --progress-every 20       --out "data/interim/pairs_${slug}.parquet"
+    retry python -m thesis.analysis.q1 --local "$model" --design full --progress-every 50       --out "data/interim/q1_direction_grid_${slug}_full.parquet"
+    retry python -m thesis.analysis.q1_personas --model "$model" --design pilot       --out "data/interim/q1_persona_grid_${slug}_pilot.parquet"
   fi
   echo "=== $(date -Is) done $model"
 done

@@ -38,7 +38,7 @@ qwen3.8-27b). More writers show whether the results hold for other models.
 loaded models ran WSL out of memory and killed all runs.
 
 ```
-tmux new-session -d -s ollama_capped 'OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0 ~/.local/bin/ollama serve > /tmp/ollama.log 2>&1'
+tmux new-session -d -s ollama_capped 'OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 LLAMA_ARG_CACHE_RAM=0 systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0 ~/.local/bin/ollama serve > /tmp/ollama.log 2>&1'
 ```
 
 **How to run.** `bash scripts/run_local_writers.sh pilot|full MODEL ...`, inside tmux. Logs go
@@ -65,6 +65,14 @@ no missing decision. Qwen 3 output stays short, so `think: false` works.
 
 The full run is 2,455 replies per model (A 183, B 1,440, C 832). Total about 134 h, so it
 should end around Dec 22. Full generation started at 21:31 in tmux `local_writers`.
+
+**2026-12-17 00:05.** The full run stopped at 21:39 (about 6 replies in). Ollama went over its
+6 GB cap and was killed. Cause: Ollama's prompt cache keeps old prompts in memory, up to 8 GB.
+Fix: start Ollama with `LLAMA_ARG_CACHE_RAM=0` (cache off; command above updated). The run
+script now retries a failed step up to 20 times, so a timeout after sleep does not stop it.
+Restarted at 00:05. The Groq judge runs were not affected. New expected end: about Dec 22-23.
+
+**Sleep.** When the laptop sleeps or hibernates, all runs freeze and continue after wake.
 
 ---
 
