@@ -157,3 +157,28 @@ def test_local_output_is_not_billable() -> None:
 
     assert _is_billable("local/llama3.2:3b", from_cache=False) is False
     assert _is_billable("claude-opus-5", from_cache=False) is True
+
+
+def _sent_payload(model: str) -> dict[str, Any]:
+    captured: dict[str, Any] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured.update(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"content": "{}"}})
+
+    client = OllamaClient(model)
+    client._client = httpx.Client(base_url="http://test", transport=httpx.MockTransport(handler))
+    client.complete(_request(model=model))
+    return captured
+
+
+@pytest.mark.parametrize("model", ["qwen3:8b", "qwen3.5:4b"])
+def test_qwen3_thinking_is_turned_off(model: str) -> None:
+    """Qwen 3 thinks by default; the thinking would use up num_predict."""
+    assert _sent_payload(model)["think"] is False
+
+
+@pytest.mark.parametrize("model", ["llama3.2:3b", "llama3.1:8b", "qwen2.5:7b"])
+def test_other_models_get_no_think_flag(model: str) -> None:
+    """Older models have no thinking mode, so their requests stay unchanged."""
+    assert "think" not in _sent_payload(model)

@@ -51,6 +51,10 @@ LOCAL_MODEL_PREFIX = "local/"
 # looks like a bug rather than the hardware simply being modest.
 DEFAULT_TIMEOUT_SECONDS = 300.0
 
+# Model families that think by default. Thinking would use up num_predict
+# before the reply starts, so it is turned off for them.
+THINKING_MODEL_PREFIXES = ("qwen3",)
+
 
 def is_local_model(model: str) -> bool:
     """Whether a model id came from a locally-run model.
@@ -146,6 +150,8 @@ class OllamaClient:
             # The native API takes a JSON schema directly, which is what keeps
             # a small model's output in the shape the analysis expects.
             payload["format"] = request.output_schema
+        if self.model.startswith(THINKING_MODEL_PREFIXES):
+            payload["think"] = False
         return payload
 
     def complete(self, request: CompletionRequest) -> CompletionResponse:
