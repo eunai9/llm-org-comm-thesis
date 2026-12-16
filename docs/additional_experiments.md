@@ -53,6 +53,19 @@ and qwen3.5:4b pulled. Pilot started for all four models.
 **2026-12-16 19:57.** llama3.1:8b pilot: 5 of 30 replies in about 6.5 min, so about 78 s per
 reply.
 
+**2026-12-16 21:31.** Pilot done for all four models. All 120 replies are valid: no empty body,
+no missing decision. Qwen 3 output stays short, so `think: false` works.
+
+| Model | Valid | Mean words (min-max) | s per reply | Full run, estimate |
+|---|---:|---:|---:|---:|
+| llama3.1:8b | 30 / 30 | 26.8 (10-46) | 46 | 31 h |
+| qwen2.5:7b | 30 / 30 | 16.4 (8-26) | 50 | 34 h |
+| qwen3:8b | 30 / 30 | 19.2 (11-30) | 61 | 42 h |
+| qwen3.5:4b | 30 / 30 | 30.2 (8-63) | 39 | 27 h |
+
+The full run is 2,455 replies per model (A 183, B 1,440, C 832). Total about 134 h, so it
+should end around Dec 22. Full generation started at 21:31 in tmux `local_writers`.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
