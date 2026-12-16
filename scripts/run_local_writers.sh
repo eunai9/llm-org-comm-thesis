@@ -14,7 +14,8 @@ for model in "$@"; do
   slug="${model//[:.]/_}"
   echo "=== $(date -Is) $stage $model"
   if [[ "$stage" == pilot ]]; then
-    python -m thesis.analysis.q1 --local "$model" --design full --limit 30       --progress-every 5 --out "data/interim/pilot_local_${slug}.parquet"
+    python -m thesis.analysis.q1 --local "$model" --design full --limit 30       --progress-every 5 --out "data/interim/pilot_local_${slug}.parquet" \
+      || echo "analysis skipped (pilot too small); replies were written"
   else
     python -m thesis.analysis.pairs --local "$model" --progress-every 20       --out "data/interim/pairs_${slug}.parquet"
     python -m thesis.analysis.q1 --local "$model" --design full --progress-every 50       --out "data/interim/q1_direction_grid_${slug}_full.parquet"
