@@ -87,6 +87,25 @@ Design A took about 80 s per reply (longer prompts with a real email). Design B 
 37 s per reply. llama3.1:8b should finish Design B around 18:30 and Design C around 04:00 on
 Dec 18.
 
+**2026-12-17 20:23.** Running well. No memory kill. Ollama uses 5.3 GB of 6 GB.
+
+| Model | Design A | Design B | Design C |
+|---|---:|---:|---:|
+| llama3.1:8b | 183 / 183 | 1,440 / 1,440 (done 18:25) | 100 / 832 |
+| qwen2.5:7b | 0 / 183 | 0 / 1,440 | 0 / 832 |
+| qwen3:8b | 0 / 183 | 0 / 1,440 | 0 / 832 |
+| qwen3.5:4b | 0 / 183 | 0 / 1,440 | 0 / 832 |
+
+First result, llama3.1:8b Design B (1,440 replies). Writing down gives more orders than writing
+to a peer: share of order sentences +0.044 (p=.013); sentence-level +0.21 (p<.001,
+persona-clustered). Writing down also hedges less: -0.027 (p=.007). Writing up shows no effect.
+Real email shows a similar down effect (+0.049). This is a first look; the full measures come
+in step 4. Files: `outputs/manifests/q1_full_grid_llama3.1_8b.json`,
+`docs/figures/q1_full_grid_vs_real_llama3.1_8b.png`.
+
+Design C runs at about 48 s per reply. llama3.1:8b should finish around 05:30 on Dec 18, then
+qwen2.5:7b starts.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -141,3 +160,15 @@ Results so far (tone, full strict set): no clear rank effect with either judge. 
 Tone, still no clear rank effect. Down vs. peer: +0.16 (p=.35) with gpt-oss-120b, +0.06
 (p=.77) with gpt-oss-20b. Up vs. peer: -0.12 (p=.50) and -0.17 (p=.39). Layer 1 is unchanged:
 balanced accuracy 37.8% (chance 33.3%).
+
+**2026-12-17 20:23.** Both runs are going. No problem.
+
+| Run | Scored | Left |
+|---|---:|---:|
+| Tone, gpt-oss-120b | 833 | 1,873 |
+| Tone, gpt-oss-20b | 916 | 1,790 |
+| Layer 1, gpt-oss-120b | 813 | 1,893 (starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.18 (p=.27) with gpt-oss-120b, +0.08
+(p=.71) with gpt-oss-20b. Up vs. peer: -0.11 (p=.54) and -0.11 (p=.57). Layer 1 unchanged
+(37.8%).
