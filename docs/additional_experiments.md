@@ -74,6 +74,19 @@ Restarted at 00:05. The Groq judge runs were not affected. New expected end: abo
 
 **Sleep.** When the laptop sleeps or hibernates, all runs freeze and continue after wake.
 
+**2026-12-17 08:23.** Running well. No memory kill since the fix. Ollama uses 5.3 GB of 6 GB.
+
+| Model | Design A | Design B | Design C |
+|---|---:|---:|---:|
+| llama3.1:8b | 183 / 183 (done 03:19) | 450 / 1,440 | 0 / 832 |
+| qwen2.5:7b | 0 / 183 | 0 / 1,440 | 0 / 832 |
+| qwen3:8b | 0 / 183 | 0 / 1,440 | 0 / 832 |
+| qwen3.5:4b | 0 / 183 | 0 / 1,440 | 0 / 832 |
+
+Design A took about 80 s per reply (longer prompts with a real email). Design B takes about
+37 s per reply. llama3.1:8b should finish Design B around 18:30 and Design C around 04:00 on
+Dec 18.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -116,3 +129,15 @@ sample-size rows of the results overview.
 
 Results so far (tone, full strict set): no clear rank effect with either judge. Down vs. peer
 +0.16 (p=.38) with gpt-oss-120b and +0.12 (p=.60) with gpt-oss-20b.
+
+**2026-12-17 08:23.** Both runs are going. They hit Groq's limit often and retry every hour.
+
+| Run | Scored | Left |
+|---|---:|---:|
+| Tone, gpt-oss-120b | 788 | 1,918 |
+| Tone, gpt-oss-20b | 871 | 1,835 |
+| Layer 1, gpt-oss-120b | 813 | 1,893 (starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.16 (p=.35) with gpt-oss-120b, +0.06
+(p=.77) with gpt-oss-20b. Up vs. peer: -0.12 (p=.50) and -0.17 (p=.39). Layer 1 is unchanged:
+balanced accuracy 37.8% (chance 33.3%).
