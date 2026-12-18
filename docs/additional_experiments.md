@@ -120,6 +120,18 @@ All llama3.1:8b replies have a body. Mean length: Design A 36.3 words, B 30.0, C
 qwen2.5:7b Design A: 183 valid, mean 21.7 words. qwen2.5:7b should finish around 07:00 on
 Dec 19. All four models should be done around Dec 22.
 
+**2026-12-18 20:23.** All runs are alive. qwen2.5:7b is near the end of Design B. No problem.
+
+| Model | Design A (183) | Design B (1,440) | Design C (832) |
+|---|---|---|---|
+| llama3.1:8b | 183/183 (finished: 12.17 03:19) | 1,440/1,440 (finished: 12.17 18:25) | 832/832 (finished: 12.18 05:01) |
+| qwen2.5:7b | 183/183 (finished: 12.18 07:50) | 1,350/1,440 (update: 12.18 20:05) | 0/832 (update: 12.18 20:23) |
+| qwen3:8b | 0/183 (update: 12.18 20:23) | 0/1,440 (update: 12.18 20:23) | 0/832 (update: 12.18 20:23) |
+| qwen3.5:4b | 0/183 (update: 12.18 20:23) | 0/1,440 (update: 12.18 20:23) | 0/832 (update: 12.18 20:23) |
+
+qwen2.5:7b Design B should finish around 21:45. Design C then takes about 11 hours, so
+qwen2.5:7b should be done around 09:00 on Dec 19.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -197,4 +209,17 @@ Tone, still no clear rank effect. Down vs. peer: +0.18 (p=.27) with gpt-oss-120b
 
 Tone, still no clear rank effect. Down vs. peer: +0.21 (p=.19) with gpt-oss-120b, +0.13
 (p=.53) with gpt-oss-20b. Up vs. peer: -0.07 (p=.70) and -0.02 (p=.91). Layer 1 unchanged
+(37.8%).
+
+**2026-12-18 20:23.** Both runs are going. They stop at Groq's daily cap and retry every hour.
+No problem.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 918/2,706 (update: 12.18 20:23) |
+| Tone, gpt-oss-20b | 1,001/2,706 (update: 12.18 20:23) |
+| Layer 1, gpt-oss-120b | 813/2,706 (update: 12.18 20:23; starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.15 (p=.34) with gpt-oss-120b, +0.13
+(p=.53) with gpt-oss-20b. Up vs. peer: -0.11 (p=.54) and -0.05 (p=.78). Layer 1 unchanged
 (37.8%).
