@@ -106,6 +106,20 @@ in step 4. Files: `outputs/manifests/q1_full_grid_llama3.1_8b.json`,
 Design C runs at about 48 s per reply. llama3.1:8b should finish around 05:30 on Dec 18, then
 qwen2.5:7b starts.
 
+**2026-12-18 08:23.** llama3.1:8b is done (05:01). qwen2.5:7b is running. No memory kill.
+Ollama uses 4.9 GB of 6 GB.
+
+| Model | Design A | Design B | Design C |
+|---|---:|---:|---:|
+| llama3.1:8b | 183 / 183 | 1,440 / 1,440 | 832 / 832 (done 05:01) |
+| qwen2.5:7b | 183 / 183 (done 07:50) | 50 / 1,440 | 0 / 832 |
+| qwen3:8b | 0 / 183 | 0 / 1,440 | 0 / 832 |
+| qwen3.5:4b | 0 / 183 | 0 / 1,440 | 0 / 832 |
+
+All llama3.1:8b replies have a body. Mean length: Design A 36.3 words, B 30.0, C 35.9.
+qwen2.5:7b Design A: 183 valid, mean 21.7 words. qwen2.5:7b should finish around 07:00 on
+Dec 19. All four models should be done around Dec 22.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -171,4 +185,16 @@ balanced accuracy 37.8% (chance 33.3%).
 
 Tone, still no clear rank effect. Down vs. peer: +0.18 (p=.27) with gpt-oss-120b, +0.08
 (p=.71) with gpt-oss-20b. Up vs. peer: -0.11 (p=.54) and -0.11 (p=.57). Layer 1 unchanged
+(37.8%).
+
+**2026-12-18 08:23.** Both runs are going. No problem.
+
+| Run | Scored | Left |
+|---|---:|---:|
+| Tone, gpt-oss-120b | 876 | 1,830 |
+| Tone, gpt-oss-20b | 959 | 1,747 |
+| Layer 1, gpt-oss-120b | 813 | 1,893 (starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.21 (p=.19) with gpt-oss-120b, +0.13
+(p=.53) with gpt-oss-20b. Up vs. peer: -0.07 (p=.70) and -0.02 (p=.91). Layer 1 unchanged
 (37.8%).
