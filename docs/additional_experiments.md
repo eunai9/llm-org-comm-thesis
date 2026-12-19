@@ -132,6 +132,25 @@ Dec 19. All four models should be done around Dec 22.
 qwen2.5:7b Design B should finish around 21:45. Design C then takes about 11 hours, so
 qwen2.5:7b should be done around 09:00 on Dec 19.
 
+**2026-12-19 08:24.** WSL shut down overnight. The laptop likely slept after 00:46. All runs
+were down until 08:23, when I restarted them. Nothing was lost: Design C picked up from its
+cache at 400 replies. qwen2.5:7b Design B finished at 20:48 on Dec 18.
+
+| Model | Design A (183) | Design B (1,440) | Design C (832) |
+|---|---|---|---|
+| llama3.1:8b | 183/183 (finished: 12.17 03:19) | 1,440/1,440 (finished: 12.17 18:25) | 832/832 (finished: 12.18 05:01) |
+| qwen2.5:7b | 183/183 (finished: 12.18 07:50) | 1,440/1,440 (finished: 12.18 20:48) | 400/832 (update: 12.19 08:24) |
+| qwen3:8b | 0/183 (update: 12.19 08:24) | 0/1,440 (update: 12.19 08:24) | 0/832 (update: 12.19 08:24) |
+| qwen3.5:4b | 0/183 (update: 12.19 08:24) | 0/1,440 (update: 12.19 08:24) | 0/832 (update: 12.19 08:24) |
+
+qwen2.5:7b Design B, first look: no rank effect on order sentences. Down vs. peer +0.06
+(p=.34), up vs. peer +0.05 (p=.42), sentence level, persona-clustered. Hedging down -0.010
+(p=.07). Files: ,
+.
+
+qwen2.5:7b Design C should finish around 15:00 today. The overnight stop moves the end of all
+four models by about 8 hours, to about Dec 22-23.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -223,3 +242,15 @@ No problem.
 Tone, still no clear rank effect. Down vs. peer: +0.15 (p=.34) with gpt-oss-120b, +0.13
 (p=.53) with gpt-oss-20b. Up vs. peer: -0.11 (p=.54) and -0.05 (p=.78). Layer 1 unchanged
 (37.8%).
+
+**2026-12-19 08:24.** Both runs were down overnight (WSL shut down) and were restarted at 08:23.
+Little was lost: they were waiting on Groq's daily cap anyway.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 934/2,706 (update: 12.19 08:24) |
+| Tone, gpt-oss-20b | 1,018/2,706 (update: 12.19 08:24) |
+| Layer 1, gpt-oss-120b | 813/2,706 (update: 12.19 08:24; starts after tone) |
+
+Only 16-17 more emails each since the last update, so the effects are as before: no clear
+rank effect in tone. Layer 1 unchanged (37.8%).
