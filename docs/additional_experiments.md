@@ -145,8 +145,8 @@ cache at 400 replies. qwen2.5:7b Design B finished at 20:48 on Dec 18.
 
 qwen2.5:7b Design B, first look: no rank effect on order sentences. Down vs. peer +0.06
 (p=.34), up vs. peer +0.05 (p=.42), sentence level, persona-clustered. Hedging down -0.010
-(p=.07). Files: ,
-.
+(p=.07). Files: `outputs/manifests/q1_full_grid_qwen2.5_7b.json`,
+`docs/figures/q1_full_grid_vs_real_qwen2.5_7b.png`.
 
 qwen2.5:7b Design C should finish around 15:00 today. The overnight stop moves the end of all
 four models by about 8 hours, to about Dec 22-23.
