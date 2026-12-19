@@ -151,6 +151,20 @@ qwen2.5:7b Design B, first look: no rank effect on order sentences. Down vs. pee
 qwen2.5:7b Design C should finish around 15:00 today. The overnight stop moves the end of all
 four models by about 8 hours, to about Dec 22-23.
 
+**2026-12-19 20:23.** All runs are alive. No problem. qwen2.5:7b is done (Design C finished
+11:51). qwen3:8b finished Design A at 14:57 and is in Design B.
+
+| Model | Design A (183) | Design B (1,440) | Design C (832) |
+|---|---|---|---|
+| llama3.1:8b | 183/183 (finished: 12.17 03:19) | 1,440/1,440 (finished: 12.17 18:25) | 832/832 (finished: 12.18 05:01) |
+| qwen2.5:7b | 183/183 (finished: 12.18 07:50) | 1,440/1,440 (finished: 12.18 20:48) | 832/832 (finished: 12.19 11:51) |
+| qwen3:8b | 183/183 (finished: 12.19 14:57) | 600/1,440 (update: 12.19 20:20) | 0/832 (update: 12.19 20:23) |
+| qwen3.5:4b | 0/183 (update: 12.19 20:23) | 0/1,440 (update: 12.19 20:23) | 0/832 (update: 12.19 20:23) |
+
+qwen3:8b Design A: 183 replies, none empty, mean 25.6 words. Design B runs at about 50 replies
+per 28 minutes, so it should finish around 04:30 on Dec 20. All four models should be done
+around Dec 21-22.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -254,3 +268,16 @@ Little was lost: they were waiting on Groq's daily cap anyway.
 
 Only 16-17 more emails each since the last update, so the effects are as before: no clear
 rank effect in tone. Layer 1 unchanged (37.8%).
+
+**2026-12-19 20:23.** Both runs are going. They stop at the Groq daily cap and retry every
+hour. No problem.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 1,011/2,706 (update: 12.19 20:23) |
+| Tone, gpt-oss-20b | 1,095/2,706 (update: 12.19 20:23) |
+| Layer 1, gpt-oss-120b | 813/2,706 (update: 12.19 20:23; starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.11 (p=.52) with gpt-oss-120b, +0.13
+(p=.51) with gpt-oss-20b. Up vs. peer: -0.12 (p=.50) and -0.08 (p=.65). Layer 1 unchanged
+(37.8%).
