@@ -185,6 +185,20 @@ is not affected. Files: `outputs/manifests/q1_full_grid_qwen3_8b.json`,
 qwen3:8b Design C runs at about 100 replies per hour and should finish around 13:00 today.
 qwen3.5:4b then starts. All four models should be done around Dec 21-22.
 
+**2026-12-20 20:23.** All runs are alive. No problem. qwen3:8b is done (Design C finished
+13:05). qwen3.5:4b finished Design A at 15:37 and is in Design B.
+
+| Model | Design A (183) | Design B (1,440) | Design C (832) |
+|---|---|---|---|
+| llama3.1:8b | 183/183 (finished: 12.17 03:19) | 1,440/1,440 (finished: 12.17 18:25) | 832/832 (finished: 12.18 05:01) |
+| qwen2.5:7b | 183/183 (finished: 12.18 07:50) | 1,440/1,440 (finished: 12.18 20:48) | 832/832 (finished: 12.19 11:51) |
+| qwen3:8b | 183/183 (finished: 12.19 14:57) | 1,440/1,440 (finished: 12.20 04:26) | 832/832 (finished: 12.20 13:05) |
+| qwen3.5:4b | 183/183 (finished: 12.20 15:37) | 600/1,440 (update: 12.20 20:21) | 0/832 (update: 12.20 20:23) |
+
+qwen3.5:4b Design A: 183 replies, none empty, mean 39.2 words. Design B runs at about 50
+replies per 25 minutes and should finish around 03:30 on Dec 21. Design C then takes about
+9 hours, so all four models should be done around 12:30 on Dec 21.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -313,4 +327,17 @@ hour. No problem.
 
 Tone, still no clear rank effect. Down vs. peer: +0.13 (p=.43) with gpt-oss-120b, +0.15
 (p=.43) with gpt-oss-20b. Up vs. peer: -0.09 (p=.61) and -0.07 (p=.70). Layer 1 unchanged
+(37.8%).
+
+**2026-12-20 20:23.** Both runs are going. They stop at the Groq daily cap and retry every
+hour. No problem.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 1,101/2,706 (update: 12.20 20:23) |
+| Tone, gpt-oss-20b | 1,185/2,706 (update: 12.20 20:23) |
+| Layer 1, gpt-oss-120b | 813/2,706 (update: 12.20 20:23; starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.15 (p=.36) with gpt-oss-120b, +0.19
+(p=.27) with gpt-oss-20b. Up vs. peer: -0.06 (p=.77) and -0.03 (p=.86). Layer 1 unchanged
 (37.8%).
