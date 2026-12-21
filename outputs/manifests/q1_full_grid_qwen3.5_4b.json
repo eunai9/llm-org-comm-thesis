@@ -1,0 +1,245 @@
+{
+  "analysis_plan": {
+    "decision_by_direction": {
+      "caveat": "the model repeats its own decision only 60% of the time, so this runs on an unstable outcome; see PROGRESS.md section 50",
+      "test": "chi-square, not clustered by persona"
+    },
+    "exploratory": {
+      "correction": "Holm across the whole exploratory family",
+      "rule": "a single p<.05 among these is not a finding",
+      "tests": "direction x stakes and direction x task_type interactions"
+    },
+    "primary": {
+      "contrasts": [
+        "down",
+        "up"
+      ],
+      "grain": "one row per sentence",
+      "model": "logistic mixed model, random intercept per persona",
+      "outcome": "is_imperative",
+      "reference": "lateral"
+    },
+    "secondary": {
+      "grain": "one row per reply",
+      "model": "linear mixed model, random intercept per persona",
+      "outcomes": [
+        "imperative_ratio",
+        "hedge_rate"
+      ],
+      "status": "reported, not the headline"
+    }
+  },
+  "decision_by_direction": {
+    "caveat": "the model repeats its own decision only 60% of the time, so this runs on an unstable outcome; see PROGRESS.md section 50",
+    "chi2": 25.225,
+    "degrees_of_freedom": 6,
+    "p_value": 0.0003102
+  },
+  "exploratory": [
+    {
+      "coefficient": 0.004732142857141306,
+      "family": "direction x stakes",
+      "holm_p": 1.0,
+      "p_value": 0.8973080086292357,
+      "term": "direction[T.down]:stakes[T.high]"
+    },
+    {
+      "coefficient": 0.08703373015872853,
+      "family": "direction x stakes",
+      "holm_p": 0.21131526764931244,
+      "p_value": 0.017609605637442703,
+      "term": "direction[T.up]:stakes[T.high]"
+    },
+    {
+      "coefficient": 0.028333333333337176,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.634675816112597,
+      "term": "direction[T.down]:task_type[T.confirm_details]"
+    },
+    {
+      "coefficient": -0.05851190476190063,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.32646604807483137,
+      "term": "direction[T.down]:task_type[T.report_problem]"
+    },
+    {
+      "coefficient": 0.04708333333333732,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.42976292680071315,
+      "term": "direction[T.down]:task_type[T.request_information]"
+    },
+    {
+      "coefficient": 0.05187500000000465,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.38432518348615385,
+      "term": "direction[T.down]:task_type[T.resolve_disagreement]"
+    },
+    {
+      "coefficient": 0.07458333333333746,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.21101541665014345,
+      "term": "direction[T.down]:task_type[T.schedule_coordination]"
+    },
+    {
+      "coefficient": -0.03145833333332976,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.5978027729624762,
+      "term": "direction[T.up]:task_type[T.confirm_details]"
+    },
+    {
+      "coefficient": -0.0668154761904723,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.26249667012548705,
+      "term": "direction[T.up]:task_type[T.report_problem]"
+    },
+    {
+      "coefficient": 0.011250000000003757,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.8503554901663176,
+      "term": "direction[T.up]:task_type[T.request_information]"
+    },
+    {
+      "coefficient": -0.04645833333332894,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.4359113745244806,
+      "term": "direction[T.up]:task_type[T.resolve_disagreement]"
+    },
+    {
+      "coefficient": -0.00916666666666277,
+      "family": "direction x task_type",
+      "holm_p": 1.0,
+      "p_value": 0.877825052032731,
+      "term": "direction[T.up]:task_type[T.schedule_coordination]"
+    }
+  ],
+  "levels_by_direction": {
+    "full": {
+      "down": 0.4018619084561676,
+      "lateral": 0.3506787330316742,
+      "up": 0.33306772908366533
+    },
+    "pilot": {
+      "down": 0.3273542600896861,
+      "lateral": 0.30042918454935624,
+      "up": 0.3392857142857143
+    },
+    "real": {
+      "down": 0.1824,
+      "lateral": 0.1434,
+      "up": 0.146
+    }
+  },
+  "multi_draw": null,
+  "persona_variance": {
+    "reply_level": 0.0006,
+    "sentence_level_sd": 0.1289
+  },
+  "precision": {
+    "hedge_rate:down": {
+      "full_coefficient": -0.0013,
+      "full_p": 0.6392,
+      "full_se": 0.0027,
+      "pilot_coefficient": -0.0,
+      "pilot_p": 1.0,
+      "pilot_se": 0.0075,
+      "real_coefficient": -0.0046,
+      "real_se": 0.0068,
+      "section_39_coefficient": 0.027,
+      "section_39_se": 0.0392
+    },
+    "hedge_rate:up": {
+      "full_coefficient": 0.005,
+      "full_p": 0.06619,
+      "full_se": 0.0027,
+      "pilot_coefficient": 0.0104,
+      "pilot_p": 0.08164,
+      "pilot_se": 0.006,
+      "real_coefficient": -0.0049,
+      "real_se": 0.0055,
+      "section_39_coefficient": 0.025,
+      "section_39_se": 0.0393
+    },
+    "imperative_ratio:down": {
+      "full_coefficient": 0.0483,
+      "full_p": 0.008693,
+      "full_se": 0.0184,
+      "pilot_coefficient": -0.0027,
+      "pilot_p": 0.9487,
+      "pilot_se": 0.0421,
+      "real_coefficient": 0.0488,
+      "real_se": 0.0129,
+      "section_39_coefficient": 0.027,
+      "section_39_se": 0.0638
+    },
+    "imperative_ratio:up": {
+      "full_coefficient": -0.0242,
+      "full_p": 0.1885,
+      "full_se": 0.0184,
+      "pilot_coefficient": 0.0129,
+      "pilot_p": 0.7587,
+      "pilot_se": 0.0421,
+      "real_coefficient": 0.0084,
+      "real_se": 0.0105,
+      "section_39_coefficient": 0.083,
+      "section_39_se": 0.0636
+    },
+    "is_imperative:down": {
+      "full_coefficient": 0.2157,
+      "full_p": 0.0001392,
+      "full_se": 0.0566,
+      "pilot_coefficient": 0.1159,
+      "pilot_p": 0.4154,
+      "pilot_se": 0.1423,
+      "real_coefficient": 0.2886,
+      "real_se": 0.0487,
+      "section_39_coefficient": 0.163,
+      "section_39_se": 0.1941
+    },
+    "is_imperative:up": {
+      "full_coefficient": -0.0792,
+      "full_p": 0.1845,
+      "full_se": 0.0597,
+      "pilot_coefficient": 0.1707,
+      "pilot_p": 0.2254,
+      "pilot_se": 0.1408,
+      "real_coefficient": 0.0214,
+      "real_se": 0.0383,
+      "section_39_coefficient": 0.395,
+      "section_39_se": 0.198
+    }
+  },
+  "primary": {
+    "is_imperative:down": {
+      "coefficient": 0.2157,
+      "p_value": 0.0001392,
+      "std_error": 0.0566
+    },
+    "is_imperative:up": {
+      "coefficient": -0.0792,
+      "p_value": 0.1845,
+      "std_error": 0.0597
+    }
+  },
+  "run": {
+    "design": "full",
+    "model": "qwen3.5:4b",
+    "n_cells": 1440,
+    "n_draws": 1,
+    "n_from_cache": 30,
+    "n_generated": 1410,
+    "n_replies_full": 1440,
+    "n_replies_pilot": 240,
+    "n_sentences_full": 3870,
+    "n_sentences_pilot": 680,
+    "prompt_text_hash": "d4c18550ed56f2de"
+  }
+}

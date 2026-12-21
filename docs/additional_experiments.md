@@ -199,6 +199,26 @@ qwen3.5:4b Design A: 183 replies, none empty, mean 39.2 words. Design B runs at 
 replies per 25 minutes and should finish around 03:30 on Dec 21. Design C then takes about
 9 hours, so all four models should be done around 12:30 on Dec 21.
 
+**2026-12-21 08:23.** All runs are alive. No problem. qwen3.5:4b finished Design B at 03:20
+and is in Design C, the last step.
+
+| Model | Design A (183) | Design B (1,440) | Design C (832) |
+|---|---|---|---|
+| llama3.1:8b | 183/183 (finished: 12.17 03:19) | 1,440/1,440 (finished: 12.17 18:25) | 832/832 (finished: 12.18 05:01) |
+| qwen2.5:7b | 183/183 (finished: 12.18 07:50) | 1,440/1,440 (finished: 12.18 20:48) | 832/832 (finished: 12.19 11:51) |
+| qwen3:8b | 183/183 (finished: 12.19 14:57) | 1,440/1,440 (finished: 12.20 04:26) | 832/832 (finished: 12.20 13:05) |
+| qwen3.5:4b | 183/183 (finished: 12.20 15:37) | 1,440/1,440 (finished: 12.21 03:20) | 500/832 (update: 12.21 07:47) |
+
+qwen3.5:4b Design B, first look: writing down to someone uses more order sentences than
+writing to a peer, +0.22 (p<.001, sentence level, log-odds, persona-clustered). Up vs. peer
+shows no effect (-0.08, p=.18). Hedging shows no clear effect. So two of the four new writers
+show a down effect (llama3.1:8b and qwen3.5:4b) and two do not (qwen2.5:7b and qwen3:8b).
+Files: `outputs/manifests/q1_full_grid_qwen3.5_4b.json`,
+`docs/figures/q1_full_grid_vs_real_qwen3.5_4b.png`.
+
+Design C runs at about 100 replies per 55 minutes and should finish around 11:00 today.
+Then all four models are done, and Ollama can be stopped.
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -340,4 +360,17 @@ hour. No problem.
 
 Tone, still no clear rank effect. Down vs. peer: +0.15 (p=.36) with gpt-oss-120b, +0.19
 (p=.27) with gpt-oss-20b. Up vs. peer: -0.06 (p=.77) and -0.03 (p=.86). Layer 1 unchanged
+(37.8%).
+
+**2026-12-21 08:23.** Both runs are going. They stop at the Groq daily cap and retry every
+hour. No problem.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 1,146/2,706 (update: 12.21 08:23) |
+| Tone, gpt-oss-20b | 1,229/2,706 (update: 12.21 08:23) |
+| Layer 1, gpt-oss-120b | 813/2,706 (update: 12.21 08:23; starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.15 (p=.37) with gpt-oss-120b, +0.15
+(p=.44) with gpt-oss-20b. Up vs. peer: -0.07 (p=.74) and -0.08 (p=.69). Layer 1 unchanged
 (37.8%).
