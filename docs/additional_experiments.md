@@ -232,6 +232,16 @@ Then all four models are done, and Ollama can be stopped.
 Next: step 4, the local measures for the four new writers (results overview sections 2.1-2.3,
 2.6-2.8, 3.1-3.3, 3.5).
 
+**2026-12-22 08:23.** No change. Generation for all four models is done (last on 12.21 10:42).
+Step 4, the local measures, has not started yet.
+
+| Model | Design A (183) | Design B (1,440) | Design C (832) |
+|---|---|---|---|
+| llama3.1:8b | 183/183 (finished: 12.17 03:19) | 1,440/1,440 (finished: 12.17 18:25) | 832/832 (finished: 12.18 05:01) |
+| qwen2.5:7b | 183/183 (finished: 12.18 07:50) | 1,440/1,440 (finished: 12.18 20:48) | 832/832 (finished: 12.19 11:51) |
+| qwen3:8b | 183/183 (finished: 12.19 14:57) | 1,440/1,440 (finished: 12.20 04:26) | 832/832 (finished: 12.20 13:05) |
+| qwen3.5:4b | 183/183 (finished: 12.20 15:37) | 1,440/1,440 (finished: 12.21 03:20) | 832/832 (finished: 12.21 10:42) |
+
 ---
 
 ## 2. Judges on all 2,706 strict real emails (gpt-oss-20b and gpt-oss-120b)
@@ -399,4 +409,18 @@ hour. No problem.
 
 Tone, still no clear rank effect. Down vs. peer: +0.10 (p=.57) with gpt-oss-120b, +0.14
 (p=.46) with gpt-oss-20b. Up vs. peer: -0.08 (p=.67) and -0.06 (p=.78). Layer 1 unchanged
+(37.8%).
+
+**2026-12-22 08:23.** WSL shut down overnight (after 00:13), so both runs stopped. They were
+restarted at 08:23 and go on from the cache. Little was lost: they were waiting on the Groq
+daily cap anyway.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 1,207/2,706 (update: 12.22 08:23) |
+| Tone, gpt-oss-20b | 1,291/2,706 (update: 12.22 08:23) |
+| Layer 1, gpt-oss-120b | 813/2,706 (update: 12.22 08:23; starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.11 (p=.53) with gpt-oss-120b, +0.13
+(p=.52) with gpt-oss-20b. Up vs. peer: -0.09 (p=.66) and -0.04 (p=.83). Layer 1 unchanged
 (37.8%).
