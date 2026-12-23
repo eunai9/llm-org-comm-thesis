@@ -273,12 +273,19 @@ Tone, still no clear rank effect. Down vs. peer: +0.10 (p=.57) with gpt-oss-120b
 restarted at 08:23 and go on from the cache. Little was lost: they were waiting on the Groq
 daily cap anyway.
 
-| Run | Scored |
-|---|---|
-| Tone, gpt-oss-120b | 1,207/2,706 (update: 12.22 08:23) |
-| Tone, gpt-oss-20b | 1,291/2,706 (update: 12.22 08:23) |
-| Layer 1, gpt-oss-120b | 813/2,706 (update: 12.22 08:23; starts after tone) |
-
 Tone, still no clear rank effect. Down vs. peer: +0.11 (p=.53) with gpt-oss-120b, +0.13
 (p=.52) with gpt-oss-20b. Up vs. peer: -0.09 (p=.66) and -0.04 (p=.83). Layer 1 unchanged
 (37.8%).
+
+**2026-12-23 07:56.** Both runs are going. They stop at the Groq daily cap and retry every
+hour. No problem. Each judge scored about 120 emails in the last day.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 1,327/2,706 (update: 12.23 07:56) |
+| Tone, gpt-oss-20b | 1,411/2,706 (update: 12.23 07:56) |
+| Layer 1, gpt-oss-120b | 813/2,706 (update: 12.23 07:56; starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.06 (p=.71) with gpt-oss-120b, +0.11
+(p=.55) with gpt-oss-20b. Up vs. peer: -0.12 (p=.53) and -0.07 (p=.72). Layer 1 unchanged
+(37.8%). At about 120 a day, tone should finish around Jan 2-3 and Layer 1 around Jan 19.
