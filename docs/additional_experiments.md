@@ -293,6 +293,14 @@ Tone, still no clear rank effect. Down vs. peer: +0.09 (p=.61) with both judges.
 **2026-12-24 07:56.** Both runs are going. They stop at the Groq daily cap and retry every
 hour. No problem.
 
+Tone, still no clear rank effect. Down vs. peer: +0.09 (p=.58) with gpt-oss-120b, +0.06
+(p=.74) with gpt-oss-20b. Up vs. peer: -0.10 (p=.59) and -0.11 (p=.56). Layer 1 unchanged
+(37.8%). The pace is about 90 a day, so tone should finish around Jan 7 and Layer 1 around
+Jan 28.
+
+**2026-12-24 07:56.** Both runs are going. They stop at the Groq daily cap and retry every
+hour. No problem.
+
 | Run | Scored |
 |---|---|
 | Tone, gpt-oss-120b | 1,417/2,706 (+45 update: 12.24 07:56) |
