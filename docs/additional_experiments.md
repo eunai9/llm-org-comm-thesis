@@ -301,12 +301,19 @@ Jan 28.
 **2026-12-24 19:56.** Both runs are going. They stop at the Groq daily cap and retry every
 hour. No problem.
 
-| Run | Scored |
-|---|---|
-| Tone, gpt-oss-120b | 1,461/2,706 (+44 update: 12.24 19:56) |
-| Tone, gpt-oss-20b | 1,546/2,706 (+46 update: 12.24 19:56) |
-| Layer 1, gpt-oss-120b | 813/2,706 (+0 update: 12.24 19:56; starts after tone) |
-
 Tone, still no clear rank effect. Down vs. peer: +0.08 (p=.64) with gpt-oss-120b, +0.08
 (p=.69) with gpt-oss-20b. Up vs. peer: -0.12 (p=.48) and -0.09 (p=.61). Layer 1 unchanged
+(37.8%).
+
+**2026-12-25 07:56.** Both runs are going. They stop at the Groq daily cap and retry every
+hour. No problem.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 1,508/2,706 (+47 update: 12.25 07:56) |
+| Tone, gpt-oss-20b | 1,591/2,706 (+45 update: 12.25 07:56) |
+| Layer 1, gpt-oss-120b | 813/2,706 (+0 update: 12.25 07:56; starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.06 (p=.70) with gpt-oss-120b, +0.09
+(p=.67) with gpt-oss-20b. Up vs. peer: -0.12 (p=.47) and -0.09 (p=.60). Layer 1 unchanged
 (37.8%).
