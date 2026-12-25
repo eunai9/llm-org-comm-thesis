@@ -1,0 +1,205 @@
+{
+  "model": "Genius1237/xlm-roberta-large-tydip",
+  "per_direction": 250,
+  "real_set": "strict",
+  "generated_set": "full",
+  "scores_file": "politeness_full.parquet",
+  "results": {
+    "real email": {
+      "n": 2706,
+      "n_with_tone": 653,
+      "politeness": {
+        "mixed": {
+          "down": {
+            "coefficient": 0.029,
+            "p": 0.024572
+          },
+          "up": {
+            "coefficient": 0.0259,
+            "p": 0.013627
+          }
+        },
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.025,
+            "p": 0.146701
+          },
+          "up": {
+            "coefficient": 0.0236,
+            "p": 0.188677
+          }
+        }
+      },
+      "politeness_logit": {
+        "mixed": {
+          "down": {
+            "coefficient": 0.3702,
+            "p": 0.003699
+          },
+          "up": {
+            "coefficient": 0.1957,
+            "p": 0.061495
+          }
+        },
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.3181,
+            "p": 0.102662
+          },
+          "up": {
+            "coefficient": 0.1462,
+            "p": 0.439284
+          }
+        }
+      },
+      "cue_spearman": {
+        "imperative_ratio": 0.0826,
+        "hedge_rate": 0.0171,
+        "question_ratio": 0.0994,
+        "deference_rate": 0.153
+      },
+      "tone_spearman": -0.1203,
+      "mean_by_direction": {
+        "down": 0.9029,
+        "lateral": 0.8806,
+        "up": 0.9127
+      }
+    },
+    "llama3.2:3b": {
+      "n": 1440,
+      "n_with_tone": 1440,
+      "politeness": {
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.0092,
+            "p": 0.337296
+          },
+          "up": {
+            "coefficient": 0.0063,
+            "p": 0.439952
+          }
+        }
+      },
+      "politeness_logit": {
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.167,
+            "p": 0.08828
+          },
+          "up": {
+            "coefficient": 0.0262,
+            "p": 0.799431
+          }
+        }
+      },
+      "tone_spearman": -0.2873,
+      "mean_by_direction": {
+        "down": 0.9162,
+        "lateral": 0.907,
+        "up": 0.9132
+      }
+    },
+    "gpt-oss-20b": {
+      "n": 1428,
+      "n_with_tone": 1428,
+      "politeness": {
+        "fixed_effects": {
+          "down": {
+            "coefficient": 0.0017,
+            "p": 0.480614
+          },
+          "up": {
+            "coefficient": 0.002,
+            "p": 0.430285
+          }
+        }
+      },
+      "politeness_logit": {
+        "fixed_effects": {
+          "down": {
+            "coefficient": -0.1168,
+            "p": 0.00712
+          },
+          "up": {
+            "coefficient": -0.1811,
+            "p": 0.002583
+          }
+        }
+      },
+      "tone_spearman": -0.3068,
+      "mean_by_direction": {
+        "down": 0.9815,
+        "lateral": 0.9799,
+        "up": 0.9819
+      }
+    },
+    "gpt-oss-120b": {
+      "n": 1440,
+      "n_with_tone": 1440,
+      "politeness": {
+        "fixed_effects": {
+          "down": {
+            "coefficient": -0.0086,
+            "p": 0.040699
+          },
+          "up": {
+            "coefficient": 0.0001,
+            "p": 0.980173
+          }
+        }
+      },
+      "politeness_logit": {
+        "fixed_effects": {
+          "down": {
+            "coefficient": -0.1289,
+            "p": 0.02565
+          },
+          "up": {
+            "coefficient": -0.0461,
+            "p": 0.409269
+          }
+        }
+      },
+      "tone_spearman": -0.4334,
+      "mean_by_direction": {
+        "down": 0.9636,
+        "lateral": 0.9722,
+        "up": 0.9723
+      }
+    },
+    "qwen3.8-27b": {
+      "n": 1440,
+      "n_with_tone": 1440,
+      "politeness": {
+        "fixed_effects": {
+          "down": {
+            "coefficient": -0.0254,
+            "p": 8.3e-05
+          },
+          "up": {
+            "coefficient": 0.0094,
+            "p": 0.075195
+          }
+        }
+      },
+      "politeness_logit": {
+        "fixed_effects": {
+          "down": {
+            "coefficient": -0.402,
+            "p": 0.0
+          },
+          "up": {
+            "coefficient": 0.1593,
+            "p": 0.004899
+          }
+        }
+      },
+      "tone_spearman": -0.4212,
+      "mean_by_direction": {
+        "down": 0.9168,
+        "lateral": 0.9422,
+        "up": 0.9516
+      }
+    }
+  }
+}

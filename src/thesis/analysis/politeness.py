@@ -9,7 +9,10 @@ ratings. The score is the model's probability that the email is polite.
 The emails are the tone judge's sample (:func:`thesis.analysis.tone_judge.
 build_sources`), so the two scores can be compared email by email. With
 ``--real-set strict`` the real emails are the full strict benchmark instead,
-and the generated replies keep their tone-sample scores. The
+and the generated replies keep their tone-sample scores. With
+``--generated-set full`` the generated replies are every draw-1 reply of each
+writer (about 1,440), and the real emails are the full strict benchmark,
+whose scores are reused from the strict run. The
 direction contrasts are fitted as for the tone score. The gpt-oss-120b tone
 scores are read from the response cache only; no API call is made.
 
@@ -30,7 +33,10 @@ from scipy import stats
 
 from thesis.analysis.hierarchy import fit_direction_fixed_effects, fit_direction_mixed_model
 from thesis.analysis.q1_real import load_bodies
-from thesis.analysis.role_inference import build_absolute_items_from_real_email
+from thesis.analysis.role_inference import (
+    build_absolute_items_from_grid,
+    build_absolute_items_from_real_email,
+)
 from thesis.analysis.tone_judge import (
     DEFAULT_JUDGE_MODEL,
     InvalidToneResponseError,
@@ -51,6 +57,8 @@ MANIFEST_PATH = MANIFESTS_DIR / "politeness_250.json"
 SCORES_PATH = INTERIM_DIR / "politeness_250.parquet"
 STRICT_MANIFEST_PATH = MANIFESTS_DIR / "politeness_strict.json"
 STRICT_SCORES_PATH = INTERIM_DIR / "politeness_strict.parquet"
+FULL_MANIFEST_PATH = MANIFESTS_DIR / "politeness_full.json"
+FULL_SCORES_PATH = INTERIM_DIR / "politeness_full.parquet"
 # Most scores sit near 1, so the log-odds are fitted too: they spread out
 # differences that the probability squeezes at the top.
 OUTCOMES = ("politeness", "politeness_logit")
@@ -112,6 +120,13 @@ def main() -> None:
         help="Real emails: the tone judge's sample, or the full strict benchmark. "
         "With strict, the generated replies' scores are read from the tone-sample run.",
     )
+    parser.add_argument(
+        "--generated-set",
+        choices=["tone", "full"],
+        default="tone",
+        help="Generated replies: the tone judge's sample, or every draw-1 reply. "
+        "With full, the real emails are the strict benchmark.",
+    )
     parser.add_argument("--out", default=None, help="Manifest path (default by --real-set).")
     parser.add_argument(
         "--scores",
@@ -120,9 +135,16 @@ def main() -> None:
         "so only the model fits rerun.",
     )
     args = parser.parse_args()
-    strict = args.real_set == "strict"
-    out = Path(args.out or (STRICT_MANIFEST_PATH if strict else MANIFEST_PATH))
-    scores_path = Path(args.scores or (STRICT_SCORES_PATH if strict else SCORES_PATH))
+    full = args.generated_set == "full"
+    strict = args.real_set == "strict" or full
+    if full:
+        default_out, default_scores = FULL_MANIFEST_PATH, FULL_SCORES_PATH
+    elif strict:
+        default_out, default_scores = STRICT_MANIFEST_PATH, STRICT_SCORES_PATH
+    else:
+        default_out, default_scores = MANIFEST_PATH, SCORES_PATH
+    out = Path(args.out or default_out)
+    scores_path = Path(args.scores or default_scores)
 
     configure_logging()
     ensure_dirs()
@@ -130,17 +152,25 @@ def main() -> None:
     sources, real_emails, grids = build_sources(args.per_direction)
     if strict:
         sources["real email"] = strict_real_items(real_emails)
+    if full:
+        for label, grid in grids.items():
+            sources[label], _ = build_absolute_items_from_grid(grid)
 
     if scores_path.exists():
         scores = pd.read_parquet(scores_path)
     else:
-        parts = []
-        if strict:
-            # The generated replies are the same as in the tone-sample run.
+        # Reuse the side that an earlier run already scored.
+        if full:
+            earlier = pd.read_parquet(STRICT_SCORES_PATH)
+            earlier = earlier[earlier["source"] == "real email"]
+        elif strict:
             earlier = pd.read_parquet(SCORES_PATH)
-            parts.append(earlier[earlier["source"] != "real email"])
+            earlier = earlier[earlier["source"] != "real email"]
+        else:
+            earlier = pd.DataFrame(columns=["source"])
+        parts = [earlier] if len(earlier) else []
         for label, items in sources.items():
-            if strict and label != "real email":
+            if label in set(earlier["source"]):
                 continue
             part = pd.DataFrame(
                 {
@@ -160,7 +190,8 @@ def main() -> None:
     manifest: dict[str, Any] = {
         "model": POLITENESS_MODEL,
         "per_direction": args.per_direction,
-        "real_set": args.real_set,
+        "real_set": "strict" if strict else "tone",
+        "generated_set": args.generated_set,
         "scores_file": scores_path.name,
     }
     results: dict[str, Any] = {}
