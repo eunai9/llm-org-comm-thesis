@@ -46,6 +46,7 @@ measured, which is worse than the figure living slightly out of the way.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Literal
@@ -59,7 +60,7 @@ import numpy as np
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
-from thesis.paths import DOCS_FIGURES_DIR
+from thesis.paths import DOCS_FIGURES_DIR, MANIFESTS_DIR
 
 # From references/palette.md, light mode, used as published.
 SERIES_1 = "#2a78d6"  # blue
@@ -703,6 +704,61 @@ def plot_embedding_map(
     return _finish(fig, ax, title, subtitle, path)
 
 
+def plot_politeness_by_direction(manifest: Path, path: Path) -> Path:
+    """Mean P(polite) writing down, to a peer and up, one row per source.
+
+    Values come from a politeness manifest (``thesis.analysis.politeness``).
+    """
+    results = json.loads(manifest.read_text(encoding="utf-8"))["results"]
+    sources = ["real email", "llama3.2:3b", "gpt-oss-20b", "gpt-oss-120b", "qwen3.8-27b"]
+    series = [
+        ("down", "writing down", SERIES_2),
+        ("lateral", "to a peer", INK_MUTED),
+        ("up", "writing up", SERIES_1),
+    ]
+    y = list(range(len(sources)))[::-1]
+
+    fig, ax = plt.subplots(figsize=(7.2, 0.62 * len(sources) + 1.9))
+    _style_axes(ax)
+    ax.xaxis.grid(True, color=GRIDLINE, linewidth=1)
+    ax.set_axisbelow(True)
+    for yi, source in zip(y, sources, strict=True):
+        means = results[source]["mean_by_direction"]
+        values = [means[key] for key, _, _ in series]
+        ax.plot([min(values), max(values)], [yi, yi], color=BASELINE, linewidth=2, zorder=1)
+        for (_key, label, color), value in zip(series, values, strict=True):
+            ax.scatter(
+                value,
+                yi,
+                s=95,
+                color=color,
+                zorder=3,
+                edgecolors=SURFACE,
+                linewidths=2,
+                label=label if yi == y[0] else None,
+            )
+    # A legend, not direct labels: the peer and up dots sit too close to label.
+    ax.legend(
+        loc="lower right",
+        ncol=3,
+        frameon=False,
+        fontsize=9,
+        labelcolor=INK_SECONDARY,
+        handletextpad=0.3,
+    )
+    labels = [f"{s} (n={results[s]['n']:,})" for s in sources]
+    ax.set_yticks(y, labels)
+    ax.set_ylim(-1.2, len(sources) - 0.4)
+    ax.set_xlabel("mean probability that the email is polite", color=INK_SECONDARY, fontsize=9.5)
+    return _finish(
+        fig,
+        ax,
+        "qwen is less polite writing down and more polite writing up",
+        "Politeness model, P(polite). Real email: strict benchmark. Models: every draw-1 reply.",
+        path,
+    )
+
+
 def main() -> None:
     """Regenerate every judge figure referenced by PROGRESS.md.
 
@@ -724,6 +780,11 @@ def main() -> None:
         generated_scores=(4.72, 4.62, 4.62, 4.67, 4.53, 4.62),
         path=DOCS_FIGURES_DIR / "judge_paired_fidelity.png",
         subtitle="40 matched pairs, both sides formatted identically. Gap runs generated-high throughout.",
+    )
+
+    plot_politeness_by_direction(
+        MANIFESTS_DIR / "politeness_full.json",
+        DOCS_FIGURES_DIR / "politeness_by_direction.png",
     )
 
     plot_factor_interaction(
