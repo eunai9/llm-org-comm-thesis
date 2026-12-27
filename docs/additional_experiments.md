@@ -411,7 +411,9 @@ section 2 run of a judge has finished, leave out its last argument.
 **2026-12-27 19:46.** Code ready (`thesis.analysis.rubric_real`, `scripts/run_rubric_real.sh`).
 One test call on Groq with gpt-oss-20b worked. Both sessions are started and waiting.
 
+**2026-12-27 20:53.** Both sessions are waiting for their section 2 runs. No problem.
+
 | Run | Scored |
 |---|---|
-| Rubric, gpt-oss-20b | 1/914 (+1 update: 12.27 19:46; waits for tone) |
-| Rubric, gpt-oss-120b | 0/914 (+0 update: 12.27 19:46; waits for tone and Layer 1) |
+| Rubric, gpt-oss-20b | 1/914 (+0 update: 12.27 20:53; waits for tone) |
+| Rubric, gpt-oss-120b | 0/914 (+0 update: 12.27 20:53; waits for tone and Layer 1) |
