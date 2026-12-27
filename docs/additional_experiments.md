@@ -336,14 +336,22 @@ Tone, still no clear rank effect. Down vs. peer: +0.07 (p=.67) with gpt-oss-120b
 **2026-12-27 14:15.** WSL shut down at about 00:30, so the 07:56 update was missed. I restarted
 both runs and the watchdog at 14:13. They are scoring again. No progress was lost.
 
-| Run | Scored |
-|---|---|
-| Tone, gpt-oss-120b | 1,663/2,706 (+22 update: 12.27 14:15) |
-| Tone, gpt-oss-20b | 1,746/2,706 (+22 update: 12.27 14:15) |
-| Layer 1, gpt-oss-120b | 813/2,706 (+0 update: 12.27 14:15; starts after tone) |
-
 Tone, still no clear rank effect. Down vs. peer: +0.08 (p=.63) with gpt-oss-120b, +0.07
 (p=.72) with gpt-oss-20b. Up vs. peer: -0.10 (p=.53) and -0.14 (p=.42). Layer 1 unchanged
+(37.8%).
+
+**2026-12-27 20:23.** Both runs are going. They stop at the Groq daily cap and retry every
+hour. No problem. More than usual since the last entry, because the 14:13 restart began with
+a fresh daily quota.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 1,734/2,706 (+71 update: 12.27 20:23) |
+| Tone, gpt-oss-20b | 1,816/2,706 (+70 update: 12.27 20:23) |
+| Layer 1, gpt-oss-120b | 813/2,706 (+0 update: 12.27 20:23; starts after tone) |
+
+Tone, still no clear rank effect. Down vs. peer: +0.10 (p=.52) with gpt-oss-120b, +0.10
+(p=.58) with gpt-oss-20b. Up vs. peer: -0.11 (p=.52) and -0.17 (p=.27). Layer 1 unchanged
 (37.8%).
 
 ---
