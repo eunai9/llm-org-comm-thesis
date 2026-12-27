@@ -345,3 +345,65 @@ both runs and the watchdog at 14:13. They are scoring again. No progress was los
 Tone, still no clear rank effect. Down vs. peer: +0.08 (p=.63) with gpt-oss-120b, +0.07
 (p=.72) with gpt-oss-20b. Up vs. peer: -0.10 (p=.53) and -0.14 (p=.42). Layer 1 unchanged
 (37.8%).
+
+---
+
+## 3. Rubric on Design A: real and generated replies to the same email
+
+### Plan
+
+**Why.** Section 3.4 of the results overview used the judge-swap set: 60 generated replies per
+writer and no real replies. So it shows that judges rate the replies high. It cannot show
+whether they rate them like real email. Design A has a real reply for every email the models
+answered, so it gives a real baseline on the same messages, as sections 3.1-3.3 have.
+
+**Design.**
+
+- Replies: the 183 real replies and each writer's reply to the same email (Llama 3.2 3B,
+  gpt-oss-20b, gpt-oss-120b: 183 each; qwen3.8-27b: 182). 914 replies.
+- Pairing: by persona and message, as in the mirroring comparison (section 3.1).
+- Judge input: the incoming email and the reply. Two rubric items ask about the incoming
+  email, and section 4.2 showed the judge needs it. The judge is not told who wrote the reply.
+- Rubric: the same six items as section 3.4, one call per reply.
+- Test: each writer against the real reply to the same email. Paired Wilcoxon on the overall
+  mean and on each item. TOST with a ±0.4 margin shows where the two are equal.
+
+**Runs.** Both on Groq, free tier. Each waits until the judge's current run has ended, so two
+runs never share one model's daily quota.
+
+| Run | Judge | tmux session | Starts after |
+|---|---|---|---|
+| Rubric, first judge | gpt-oss-20b@low | `rubric_20b` | tone run of section 2 (`full_judges_20b`) |
+| Rubric, second judge | gpt-oss-120b@low | `rubric_120b` | tone and Layer 1 of section 2 (`full_judges_120b`) |
+
+NVIDIA no longer serves gpt-oss-20b (end of life 2026-11-18, HTTP 410). Its catalog has no
+gpt-oss model left. So both judges run on Groq. The gpt-oss-20b rubric scores in section 3.4
+came from NVIDIA. It is the same model, but a different provider.
+
+**Limit.** About 90 calls per day per model, so about 10 days per judge. Replies are scored in
+a fixed random order, so a partial set is a random subset.
+
+**Expected end.** gpt-oss-20b: starts about Jan 7, ends about Jan 17. gpt-oss-120b: starts
+about Jan 29, ends about Feb 8.
+
+**When done.** Commit `docs/rubric_real.md` and `outputs/manifests/rubric_real.json`. Then
+update section 3.4 of the results overview.
+
+**How to check.** `python -m thesis.analysis.rubric_real status`. Report from the cache:
+`python -m thesis.analysis.rubric_real report`. Logs: `logs/rubric_20b.log`,
+`logs/rubric_120b.log`.
+
+**Restart (if WSL shut down).** Restart the section 2 sessions first, then:
+`tmux new-session -d -s rubric_20b 'bash scripts/run_rubric_real.sh openai/gpt-oss-20b@low full_judges_20b >> logs/rubric_20b.log 2>&1'`
+and the same with `openai/gpt-oss-120b@low full_judges_120b` into `rubric_120b`. Once the
+section 2 run of a judge has finished, leave out its last argument.
+
+### Progress
+
+**2026-12-27 19:46.** Code ready (`thesis.analysis.rubric_real`, `scripts/run_rubric_real.sh`).
+One test call on Groq with gpt-oss-20b worked. Both sessions are started and waiting.
+
+| Run | Scored |
+|---|---|
+| Rubric, gpt-oss-20b | 1/914 (+1 update: 12.27 19:46; waits for tone) |
+| Rubric, gpt-oss-120b | 0/914 (+0 update: 12.27 19:46; waits for tone and Layer 1) |
