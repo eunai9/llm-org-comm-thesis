@@ -430,7 +430,9 @@ One test call on Groq with gpt-oss-20b worked. Both sessions are started and wai
 
 **2026-12-28 08:53.** Both sessions are waiting for their section 2 runs. No problem.
 
+**2026-12-28 20:53.** Both sessions are waiting for their section 2 runs. No problem.
+
 | Run | Scored |
 |---|---|
-| Rubric, gpt-oss-20b | 1/914 (+0 update: 12.28 08:53; waits for tone) |
-| Rubric, gpt-oss-120b | 0/914 (+0 update: 12.28 08:53; waits for tone and Layer 1) |
+| Rubric, gpt-oss-20b | 1/914 (+0 update: 12.28 20:53; waits for tone) |
+| Rubric, gpt-oss-120b | 0/914 (+0 update: 12.28 20:53; waits for tone and Layer 1) |
