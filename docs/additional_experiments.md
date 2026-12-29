@@ -366,16 +366,24 @@ estimate above is not. Layer 1 unchanged (37.8%).
 **2026-12-29 08:23.** Both runs are going. They stop at the Groq daily cap and retry every
 hour. No problem.
 
-| Run | Scored |
-|---|---|
-| Tone, gpt-oss-120b | 1,867/2,706 (+44 update: 12.29 08:23) |
-| Tone, gpt-oss-20b | 1,950/2,706 (+45 update: 12.29 08:23) |
-| Layer 1, gpt-oss-120b | 813/2,706 (+0 update: 12.29 08:23; starts after tone) |
-
 Tone, the main estimate still shows no clear rank effect. Down vs. peer: +0.06 (p=.68) with
 gpt-oss-120b, +0.08 (p=.68) with gpt-oss-20b. Up vs. peer: -0.16 (p=.33) and -0.22 (p=.19).
 In the mixed model, up vs. peer is now below .05 with both judges: -0.16 (p=.040) and -0.21
 (p=.031). The run is not finished, so this is a point to watch. Layer 1 unchanged (37.8%).
+
+**2026-12-29 20:23.** Both runs are going. They stop at the Groq daily cap and retry every
+hour. No problem.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 1,912/2,706 (+45 update: 12.29 20:23) |
+| Tone, gpt-oss-20b | 1,994/2,706 (+44 update: 12.29 20:23) |
+| Layer 1, gpt-oss-120b | 813/2,706 (+0 update: 12.29 20:23; starts after tone) |
+
+Tone, the main estimate still shows no clear rank effect. Down vs. peer: +0.08 (p=.59) with
+gpt-oss-120b, +0.09 (p=.61) with gpt-oss-20b. Up vs. peer: -0.14 (p=.41) and -0.20 (p=.20).
+In the mixed model, up vs. peer is -0.15 (p=.060) and -0.19 (p=.042). The gpt-oss-120b value
+moved back above .05, so this point is not stable yet. Layer 1 unchanged (37.8%).
 
 ---
 
