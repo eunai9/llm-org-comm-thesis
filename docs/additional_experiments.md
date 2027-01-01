@@ -407,15 +407,24 @@ again. The gpt-oss-120b value moves around .05 between updates. Layer 1 unchange
 hour. A short network drop at 19:28-19:30 failed some calls. Failed calls are not saved, and
 the runs retry on their own.
 
-| Run | Scored |
-|---|---|
-| Tone, gpt-oss-120b | 2,076/2,706 (+36 update: 12.31 20:23) |
-| Tone, gpt-oss-20b | 2,170/2,706 (+47 update: 12.31 20:23) |
-| Layer 1, gpt-oss-120b | 813/2,706 (+0 update: 12.31 20:23; starts after tone) |
-
 Tone, the main estimate still shows no clear rank effect. Down vs. peer: +0.09 (p=.54) with
 gpt-oss-120b, +0.14 (p=.41) with gpt-oss-20b. Up vs. peer: -0.15 (p=.35) and -0.20 (p=.15).
 In the mixed model, up vs. peer is -0.14 (p=.055) and -0.19 (p=.041). Same picture as
+before. Layer 1 unchanged (37.8%).
+
+**2027-01-01 21:15.** WSL shut down twice: from 12.31 20:40 to 01.01 07:10, and again from
+about 08:25 to 21:10. All runs stopped each time and were restarted. No scores were lost, but
+about one day of Groq quota was. The 01.01 08:23 update was not written.
+
+| Run | Scored |
+|---|---|
+| Tone, gpt-oss-120b | 2,129/2,706 (+53 update: 01.01 21:15) |
+| Tone, gpt-oss-20b | 2,212/2,706 (+42 update: 01.01 21:15) |
+| Layer 1, gpt-oss-120b | 813/2,706 (+0 update: 01.01 21:15; starts after tone) |
+
+Tone, the main estimate still shows no clear rank effect. Down vs. peer: +0.12 (p=.43) with
+gpt-oss-120b, +0.11 (p=.51) with gpt-oss-20b. Up vs. peer: -0.16 (p=.31) and -0.21 (p=.14).
+In the mixed model, up vs. peer is -0.14 (p=.053) and -0.20 (p=.032). Same picture as
 before. Layer 1 unchanged (37.8%).
 
 ---
@@ -491,7 +500,9 @@ One test call on Groq with gpt-oss-20b worked. Both sessions are started and wai
 
 **2026-12-31 08:53.** Both sessions are waiting for their section 2 runs. No problem.
 
+**2027-01-01 21:16.** Both sessions are waiting for their section 2 runs. WSL shut down twice (12.31 20:40 to 01.01 07:10, and 01.01 08:25 to 21:10). The sessions were restarted each time.
+
 | Run | Scored |
 |---|---|
-| Rubric, gpt-oss-20b | 1/914 (+0 update: 12.31 08:53; waits for tone) |
-| Rubric, gpt-oss-120b | 0/914 (+0 update: 12.31 08:53; waits for tone and Layer 1) |
+| Rubric, gpt-oss-20b | 1/914 (+0 update: 01.01 21:16; waits for tone) |
+| Rubric, gpt-oss-120b | 0/914 (+0 update: 01.01 21:16; waits for tone and Layer 1) |
